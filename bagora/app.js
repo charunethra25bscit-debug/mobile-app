@@ -325,6 +325,7 @@
   let bagCategory = "all";
   let bagStatus = "all";
   let bagQuery = "";
+  let bagMode = "checklist"; // "checklist" | "guide"
   let guideQuery = "";
   let loginHousehold = 2;
   let lastCoords = null;
@@ -1014,8 +1015,116 @@
     });
   }
 
+  function renderBagPrepGuide() {
+    const people = state.profile?.householdSize || 1;
+    const waterLiters = people * 3 * 3;
+    const mealPacks = people * 3 * 3;
+    const masks = people * 3;
+    const blankets = people;
+
+    return `
+      <div class="prep-hero">
+        <h3>72-Hour Go-Bag Principle</h3>
+        <p>Keep one grab-and-go backpack per household near your main exit. Aim for a water-resistant 30–40L pack under 15% of your body weight so you can walk briskly if roads are blocked.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong style="font-size:14px;display:block;">3-Day Household Calculator</strong>
+            <span style="font-size:11.5px;color:var(--muted);">Scaled for ${people} ${people === 1 ? "person" : "people"} (72 hours)</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button id="calcDec" class="btn btn-outline" type="button" style="padding:4px 10px;font-size:12px;">−</button>
+            <button id="calcInc" class="btn btn-outline" type="button" style="padding:4px 10px;font-size:12px;">+</button>
+          </div>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-stat">
+            <strong>${waterLiters} L</strong>
+            <span>Drinking water (3L/day)</span>
+          </div>
+          <div class="calc-stat">
+            <strong>${mealPacks}</strong>
+            <span>Ready meals (3/day)</span>
+          </div>
+          <div class="calc-stat">
+            <strong>${masks}</strong>
+            <span>N95 / dust masks</span>
+          </div>
+          <div class="calc-stat">
+            <strong>${blankets}</strong>
+            <span>Thermal blankets</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header"><h3>3-Zone Smart Packing</h3></div>
+      <div class="zone-card">
+        <div class="zone-title">
+          <span>Top & Front Pockets</span>
+          <span class="zone-badge">Instant Grab</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">
+          LED flashlight, emergency whistle, N95 masks, waterproof pouch with IDs & cash, printed ICE contact card, and charged power bank.
+        </div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-title">
+          <span>Middle Core</span>
+          <span class="zone-badge">Daily Needs</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">
+          First aid kit, 7-day prescription meds, ORS sachets, water purification tablets, hygiene wipes, multi-tool, and battery radio.
+        </div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-title">
+          <span>Bottom Base</span>
+          <span class="zone-badge">Heavy / Bulky</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">
+          Sealed water bottles, canned or dry rations, rain poncho, thermal Mylar blanket, and a spare set of warm clothes. Keep sturdy closed-toe shoes beside your bed.
+        </div>
+      </div>
+
+      <div class="section-header"><h3>Rotation & Maintenance</h3></div>
+      <div class="card" style="padding:12px;">
+        <div class="tip-list">
+          <div class="tip-item">
+            <span class="tip-num">1M</span>
+            <span><strong>Monthly:</strong> Recharge power bank to 100% and test flashlight batteries.</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">6M</span>
+            <span><strong>Every 6 Months:</strong> Rotate stored drinking water, check medicine & food expiry dates, and swap seasonal clothing.</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">1Y</span>
+            <span><strong>Yearly:</strong> Update ID/insurance copies, emergency cash, and printed family meeting-point cards.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dodont-box dont" style="margin-bottom:14px;">
+        <strong>⛔ Common Packing Mistakes to Avoid</strong>
+        <ul>
+          <li>Packing glass bottles that can shatter during earthquakes.</li>
+          <li>Salty snacks or sugary drinks that increase dehydration.</li>
+          <li>Relying solely on phone contacts without a printed ICE card.</li>
+          <li>Leaving your go-bag buried in a closet instead of near the exit.</li>
+        </ul>
+      </div>
+
+      <button id="goChecklistFromGuide" class="btn btn-primary btn-full" type="button">
+        Go to Interactive Bag Checklist
+      </button>
+    `;
+  }
+
   function renderBag() {
     const { total, packed, pct } = getReadiness();
+    const isGuide = bagMode === "guide";
     const list = state.checklist.filter((item) => {
       if (bagCategory !== "all" && item.category !== bagCategory) return false;
       if (bagStatus === "missing" && item.packed) return false;
@@ -1030,46 +1139,78 @@
     appView.innerHTML = `
       <div class="top-bar">
         <h2>Emergency Bag</h2>
-        <button id="addBagItemBtn" class="btn btn-primary" type="button" style="padding:8px 12px;font-size:12.5px;">+ Add Item</button>
+        ${!isGuide ? `<button id="addBagItemBtn" class="btn btn-primary" type="button" style="padding:8px 12px;font-size:12.5px;">+ Add Item</button>` : `<span style="font-size:11.5px;font-weight:700;color:var(--muted);">PREP GUIDE</span>`}
       </div>
 
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;">
-          <span>${packed} / ${total} packed</span>
-          <span style="color:var(--primary);">${pct}% ready</span>
-        </div>
-        <div class="bar-track"><div class="bar-fill ${pct >= 80 ? "ready" : ""}" style="width:${pct}%;"></div></div>
+      <div class="segmented" style="grid-template-columns:1fr 1fr;margin-top:0;">
+        <button id="bagTabChecklist" class="seg-btn ${!isGuide ? "active" : ""}" type="button">Checklist (${packed}/${total})</button>
+        <button id="bagTabGuide" class="seg-btn ${isGuide ? "active" : ""}" type="button">Prep Guide</button>
       </div>
 
-      <input id="bagSearchInput" class="field" placeholder="Search water, bandages, documents..." value="${escapeHtml(bagQuery)}" />
-
-      <div class="chip-bar">
-        <button class="chip ${bagStatus === "all" ? "active" : ""}" data-status="all" type="button">All</button>
-        <button class="chip ${bagStatus === "missing" ? "active" : ""}" data-status="missing" type="button">Missing</button>
-        <button class="chip ${bagStatus === "packed" ? "active" : ""}" data-status="packed" type="button">Packed</button>
-      </div>
-
-      <div class="chip-bar">
-        <button class="chip ${bagCategory === "all" ? "active" : ""}" data-cat="all" type="button">All Categories</button>
-        ${CATEGORIES.map((c) => `<button class="chip ${bagCategory === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.label}</button>`).join("")}
-      </div>
-
-      ${list.length === 0 ? `<p style="text-align:center;color:var(--muted);padding:26px 0;">No matching items found.</p>` :
-        list.map((item) => `
-          <div class="list-card">
-            <input type="checkbox" data-check="${item.id}" ${item.packed ? "checked" : ""} />
-            <div style="flex:1;">
-              <div class="item-name ${item.packed ? "done" : ""}">${escapeHtml(item.title)}</div>
-              <div class="meta-line">
-                <span class="tag ${item.priority}">${item.priority}</span>
-                <span>Qty: ${escapeHtml(item.qty)}</span>
-                ${item.note ? `<span>• ${escapeHtml(item.note)}</span>` : ""}
-              </div>
-            </div>
-            ${item.custom ? `<button class="icon-action" data-del-item="${item.id}" type="button" title="Delete custom item">✕</button>` : ""}
+      ${isGuide ? renderBagPrepGuide() : `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;">
+            <span>${packed} / ${total} packed</span>
+            <span style="color:var(--primary);">${pct}% ready</span>
           </div>
-        `).join("")}
+          <div class="bar-track"><div class="bar-fill ${pct >= 80 ? "ready" : ""}" style="width:${pct}%;"></div></div>
+        </div>
+
+        <input id="bagSearchInput" class="field" placeholder="Search water, bandages, documents..." value="${escapeHtml(bagQuery)}" />
+
+        <div class="chip-bar">
+          <button class="chip ${bagStatus === "all" ? "active" : ""}" data-status="all" type="button">All</button>
+          <button class="chip ${bagStatus === "missing" ? "active" : ""}" data-status="missing" type="button">Missing</button>
+          <button class="chip ${bagStatus === "packed" ? "active" : ""}" data-status="packed" type="button">Packed</button>
+        </div>
+
+        <div class="chip-bar">
+          <button class="chip ${bagCategory === "all" ? "active" : ""}" data-cat="all" type="button">All Categories</button>
+          ${CATEGORIES.map((c) => `<button class="chip ${bagCategory === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.label}</button>`).join("")}
+        </div>
+
+        ${list.length === 0 ? `<p style="text-align:center;color:var(--muted);padding:26px 0;">No matching items found.</p>` :
+          list.map((item) => `
+            <div class="list-card">
+              <input type="checkbox" data-check="${item.id}" ${item.packed ? "checked" : ""} />
+              <div style="flex:1;">
+                <div class="item-name ${item.packed ? "done" : ""}">${escapeHtml(item.title)}</div>
+                <div class="meta-line">
+                  <span class="tag ${item.priority}">${item.priority}</span>
+                  <span>Qty: ${escapeHtml(item.qty)}</span>
+                  ${item.note ? `<span>• ${escapeHtml(item.note)}</span>` : ""}
+                </div>
+              </div>
+              ${item.custom ? `<button class="icon-action" data-del-item="${item.id}" type="button" title="Delete custom item">✕</button>` : ""}
+            </div>
+          `).join("")}
+      `}
     `;
+
+    document.getElementById("bagTabChecklist").onclick = () => { bagMode = "checklist"; renderBag(); };
+    document.getElementById("bagTabGuide").onclick = () => { bagMode = "guide"; renderBag(); };
+
+    if (isGuide) {
+      document.getElementById("calcDec").onclick = () => {
+        if (state.profile && state.profile.householdSize > 1) {
+          state.profile.householdSize--;
+          saveState();
+          renderBag();
+        }
+      };
+      document.getElementById("calcInc").onclick = () => {
+        if (state.profile && state.profile.householdSize < 12) {
+          state.profile.householdSize++;
+          saveState();
+          renderBag();
+        }
+      };
+      document.getElementById("goChecklistFromGuide").onclick = () => {
+        bagMode = "checklist";
+        renderBag();
+      };
+      return;
+    }
 
     document.getElementById("addBagItemBtn").onclick = openAddItemSheet;
     document.getElementById("bagSearchInput").oninput = (e) => {
