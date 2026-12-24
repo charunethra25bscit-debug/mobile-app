@@ -17,32 +17,34 @@
       title: "Earthquake Safety",
       hint: "Drop, Cover, Hold On",
       summary:
-        "Most injuries happen from falling debris and broken glass—not building collapse. Practice Drop, Cover, and Hold On.",
+        "Sudden ground shaking caused by tectonic plate movement along fault lines. Most injuries come from falling debris and broken glass—not building collapse.",
+      overview:
+        "Earthquakes strike without warning and can trigger aftershocks, landslides, gas leaks, and tsunamis near coasts. Knowing how to react in the first 5 seconds dramatically lowers injury risk.",
       warningSigns: [
-        "Sudden rumbling or rolling floor motion",
-        "Swinging light fixtures and rattling windows",
-        "Official seismic alert on your phone",
+        "Sudden rumbling, roaring sound, or rolling floor motion",
+        "Swinging light fixtures, rattling windows, and shifting furniture",
+        "Official seismic early-warning alert on your phone",
       ],
       before: [
-        "Anchor heavy shelves, TVs, and water heaters to wall studs.",
-        "Identify safe cover under sturdy tables away from windows.",
-        "Keep sturdy shoes and an LED flashlight beside every bed.",
-        "Practice Drop, Cover, and Hold On with your household twice a year.",
+        "Anchor tall shelves, TVs, and water heaters securely to wall studs.",
+        "Identify safe cover under sturdy tables away from windows and glass.",
+        "Keep sturdy closed-toe shoes and an LED flashlight beside every bed.",
+        "Learn where your main gas, water, and electricity shutoff valves are located.",
       ],
       during: [
         "DROP onto hands and knees before shaking knocks you down.",
         "COVER your head and neck under a sturdy table or desk.",
-        "HOLD ON until shaking completely stops—do not run outside.",
-        "If outdoors, move to an open spot away from buildings and power lines.",
+        "HOLD ON until shaking completely stops—do not run outside mid-quake.",
+        "If outdoors, move to an open spot away from buildings, trees, and power lines.",
       ],
       after: [
-        "Expect aftershocks and be ready to take cover again.",
-        "Check for gas leaks; evacuate immediately if you smell gas.",
-        "Use SMS instead of voice calls to keep lines clear for rescue.",
+        "Expect aftershocks and be ready to Drop, Cover, and Hold On again.",
+        "Check for gas leaks—if you smell gas, evacuate immediately without flipping switches.",
+        "Use SMS instead of voice calls to keep mobile networks clear for rescue.",
       ],
-      dos: ["Protect head & neck immediately", "Stay indoors until shaking stops", "Check on neighbors"],
-      donts: ["Do not stand in doorways", "Do not use elevators", "Do not light matches near gas"],
-      items: ["Emergency whistle", "Sturdy closed-toe shoes", "LED flashlight + spare batteries"],
+      dos: ["Protect head & neck immediately", "Stay indoors until shaking stops", "Check on elderly neighbors"],
+      donts: ["Do not stand in doorways", "Do not use elevators", "Do not light matches near suspected gas"],
+      items: ["Emergency whistle", "Waterproof LED flashlight", "Government IDs & emergency cash"],
     },
     {
       id: "flood",
@@ -51,30 +53,33 @@
       title: "Flood & Flash Flood",
       hint: "Turn around, don't drown",
       summary:
-        "Flash floods rise in minutes. Just 15 cm of moving water can knock down an adult, and 30 cm can sweep a car.",
+        "Overflow of water onto normally dry land from heavy rain, river swell, or storm surge. Just 15 cm of moving water can knock down an adult.",
+      overview:
+        "Flash floods can develop within minutes of intense upstream rain or dam release, carrying hidden debris, sewage, and live electrical hazards. 30 cm (1 foot) of moving water can float most vehicles.",
       warningSigns: [
-        "Intense rainfall upstream or for several consecutive hours",
-        "Rapidly rising drains, streams, or muddy water runoff",
-        "Official flash flood watch or warning alert",
+        "Intense rainfall upstream or continuous heavy downpours for hours",
+        "Rapidly rising street drains, streams, or muddy water runoff",
+        "Official flash flood watch or evacuation advisory",
       ],
       before: [
-        "Move valuables, electronics, and IDs to higher shelves.",
-        "Keep your Bagora go-bag near the exit in waterproof pouches.",
-        "Identify the fastest high-ground route from home and work.",
+        "Move essential documents, medicines, and electronics to upper shelves.",
+        "Keep your Bagora go-bag near the exit inside sealed waterproof pouches.",
+        "Identify the fastest route to higher ground from both home and work.",
+        "Clear roof gutters and nearby storm drains if safe to do so.",
       ],
       during: [
         "Move immediately to higher ground if water begins rising.",
-        "Avoid walking, wading, or driving through any flooded road.",
-        "Turn off main electricity if water enters and it is safe to reach.",
+        "Avoid walking, wading, or driving through any flooded road or underpass.",
+        "Turn off main electricity at the breaker if water enters and it is safe to reach.",
       ],
       after: [
-        "Return home only after authorities issue an all-clear.",
-        "Treat all floodwater as contaminated—wash hands thoroughly.",
-        "Boil or purify drinking water until municipal clearance.",
+        "Return home only after authorities issue an official all-clear.",
+        "Treat all floodwater as contaminated—wash hands and disinfect surfaces.",
+        "Boil or use purification tablets until municipal water is declared safe.",
       ],
-      dos: ["Evacuate early", "Carry waterproof IDs", "Monitor official radio"],
-      donts: ["Never drive around barricades", "Do not touch wet switches", "Keep kids away from drains"],
-      items: ["Water purification tablets", "ID proofs & passport copies", "Rain poncho / waterproof shell"],
+      dos: ["Evacuate early before roads flood", "Carry waterproof IDs & meds", "Monitor official radio"],
+      donts: ["Never drive around barricades", "Do not touch wet switches", "Keep children away from drains"],
+      items: ["Sealed drinking water", "Water purification tablets", "Government IDs & waterproof pouch"],
     },
     {
       id: "cyclone",
@@ -83,30 +88,67 @@
       title: "Cyclone & High Winds",
       hint: "Shelter inland early",
       summary:
-        "Cyclones bring destructive winds, storm surge, and heavy rain. Coastal zones should evacuate early.",
+        "Rotating storm systems bringing destructive winds, torrential rain, and coastal storm surge. Coastal and low-lying areas should evacuate early.",
+      overview:
+        "Tropical cyclones (also called hurricanes or typhoons) generate severe wind gusts, flying debris, prolonged power outages, and coastal flooding. Storm surge is often the deadliest hazard.",
       warningSigns: [
-        "Falling barometric pressure and intensifying gusts",
-        "High coastal swells, rough surf, and dark cloud bands",
-        "Official cyclone alert or evacuation order",
+        "Falling barometric pressure and steadily intensifying wind gusts",
+        "High coastal swells, rough surf, and dark spiraling cloud bands",
+        "Official cyclone warning or coastal evacuation order",
       ],
       before: [
-        "Charge phones, power banks, and lanterns to 100%.",
-        "Secure loose outdoor objects, flowerpots, and roof sheets.",
-        "Store 72 hours of clean drinking water per person.",
+        "Charge phones, 20,000 mAh power banks, and LED flashlights to 100%.",
+        "Secure loose outdoor items, flowerpots, signboards, and roof sheets.",
+        "Store at least 72 hours of sealed drinking water and ready meals.",
+        "Trim weak tree branches near windows and roof lines.",
       ],
       during: [
-        "Stay in an interior windowless room on the lowest safe floor.",
-        "Unplug non-essential appliances against power surges.",
-        "Never step outside during the calm eye—winds return violently.",
+        "Stay indoors in an interior windowless room on the lowest safe floor.",
+        "Unplug non-essential appliances to protect against power surges.",
+        "Never step outside during the calm 'eye'—fierce winds return from the opposite side.",
       ],
       after: [
-        "Wait for the official all-clear before leaving shelter.",
-        "Avoid fallen trees, broken glass, and downed power lines.",
-        "Photograph damage before beginning repairs.",
+        "Wait for the official all-clear before leaving your shelter.",
+        "Avoid fallen trees, broken glass, flooded roads, and downed power lines.",
+        "Photograph structural damage before beginning cleanup or repairs.",
       ],
-      dos: ["Follow evacuation notices early", "Keep radio tuned", "Stay clear of glass"],
-      donts: ["Do not go outside during the eye", "Avoid coastal roads", "Do not rely only on Wi-Fi"],
-      items: ["Hand-crank / battery radio", "Drinking water (3L/person/day)", "Multi-tool & duct tape"],
+      dos: ["Follow evacuation orders early", "Keep battery radio tuned", "Stay clear of glass windows"],
+      donts: ["Do not go outside during the eye", "Avoid coastal roads", "Do not rely solely on Wi-Fi"],
+      items: ["Charged power bank & cables", "Sealed drinking water", "Non-perishable ready meals"],
+    },
+    {
+      id: "landslide",
+      icon: "⛰️",
+      shortTitle: "Landslide",
+      title: "Landslide & Mudslide",
+      hint: "Move away from the slope",
+      summary:
+        "Rapid downhill movement of rock, soil, and debris triggered by heavy rain, earthquakes, or unstable slopes. Mudslides can travel faster than a person can run.",
+      overview:
+        "Landslides frequently occur on steep hillsides, burned wildland areas, or saturated slopes after days of rain. They can strike suddenly, burying roads and homes within seconds.",
+      warningSigns: [
+        "New cracks in walls, driveways, or sloping ground; tilting trees or fences",
+        "Sudden muddy, debris-filled water in normally clear hillside streams",
+        "Faint rumbling sound, cracking timber, or shifting boulders upslope",
+      ],
+      before: [
+        "Learn whether your home or commute crosses steep slopes or drainage channels.",
+        "Keep hillside drains and culverts clear of leaves and debris.",
+        "Plan an evacuation route perpendicular to (not down) the slope path.",
+      ],
+      during: [
+        "Evacuate immediately if you hear rumbling or see ground cracking—do not wait.",
+        "Move out of the slide's path to higher, stable ground on the side.",
+        "If escape is impossible indoors, curl into a tight ball and protect your head.",
+      ],
+      after: [
+        "Stay away from the slide area—secondary slides often follow for days.",
+        "Watch for broken gas lines, downed wires, and damaged road edges.",
+        "Report trapped neighbors or blocked roads to rescue services immediately.",
+      ],
+      dos: ["Listen for unusual rumbling", "Evacuate perpendicular to slope", "Stay alert during heavy rain"],
+      donts: ["Do not cross mud-covered roads", "Do not return until cleared", "Do not build near unstable cliffs"],
+      items: ["Emergency whistle", "Waterproof LED flashlight", "First aid kit & N95 masks"],
     },
     {
       id: "fire",
@@ -262,6 +304,17 @@
       options: ["0.5 liters", "1 liter", "3 liters", "10 liters"],
       answer: 2,
       explain: "Plan at least 3 liters of safe drinking water per person per day for drinking and basic sanitation.",
+    },
+    {
+      q: "What is an early warning sign of an approaching landslide on a hillside?",
+      options: [
+        "Clear, calm stream water",
+        "New ground cracks, tilting trees, or muddy debris in streams",
+        "Drop in indoor humidity",
+        "Steady breeze from the west",
+      ],
+      answer: 1,
+      explain: "Ground cracks, tilting trees/fences, and sudden muddy water in streams signal unstable saturated slopes—evacuate immediately.",
     },
   ];
 
@@ -1355,6 +1408,13 @@
           <button class="seg-btn ${guidePhase === "during" ? "active" : ""}" data-phase="during" type="button">During</button>
           <button class="seg-btn ${guidePhase === "after" ? "active" : ""}" data-phase="after" type="button">After</button>
         </div>
+
+        ${guidePhase === "before" && g.overview ? `
+          <div class="card">
+            <strong style="font-size:13px;">About This Hazard</strong>
+            <p style="margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);">${g.overview}</p>
+          </div>
+        ` : ""}
 
         ${guidePhase === "before" ? `
           <div class="card">
