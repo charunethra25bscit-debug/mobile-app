@@ -396,7 +396,7 @@
     const r = 44;
     const c = 2 * Math.PI * r;
     const dash = c * (1 - pct / 100);
-    const color = pct >= 80 ? "#16794b" : pct >= 45 ? "var(--primary)" : "#d97706";
+    const color = state.theme === "dark" ? "#ffffff" : "#0a2540";
     return `
       <div class="ring-box">
         <svg width="108" height="108" viewBox="0 0 108 108">
@@ -804,7 +804,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;">
           <span>${packed} / ${total} packed</span>
-          <span style="color:${pct >= 80 ? "var(--emerald)" : "var(--primary)"};">${pct}% ready</span>
+          <span style="color:var(--primary);">${pct}% ready</span>
         </div>
         <div class="bar-track"><div class="bar-fill ${pct >= 80 ? "ready" : ""}" style="width:${pct}%;"></div></div>
       </div>
