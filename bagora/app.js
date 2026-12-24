@@ -309,10 +309,12 @@
       meetingBackup: "District High School Courtyard",
       bestQuizScore: null,
       showWelcome: true,
+      accounts: [],
     };
   }
 
   let state = loadState();
+  let authMode = "signin"; // "signin" | "register"
   let activeTab = "home";
   let selectedGuideId = null;
   let guidePhase = "before";
@@ -352,6 +354,43 @@
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
+  }
+
+  function makeSalt() {
+    return Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
+  }
+
+  async function hashPassword(password, salt) {
+    const input = `${salt}:${password}`;
+    if (window.crypto && window.crypto.subtle) {
+      const data = new TextEncoder().encode(input);
+      const buf = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    // Lightweight fallback for non-secure file:// contexts where SubtleCrypto is unavailable
+    let h = 2166136261;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `fnv-${(h >>> 0).toString(16)}`;
+  }
+
+  function findAccount(email) {
+    const target = email.trim().toLowerCase();
+    return (state.accounts || []).find((a) => a.email.toLowerCase() === target) || null;
+  }
+
+  function logout() {
+    state.profile = null;
+    state.showWelcome = false;
+    authMode = "signin";
+    saveState();
+    closeSheet();
+    toast("You have been logged out");
+    render();
   }
 
   function updateClock() {
@@ -502,7 +541,7 @@
         ${state.drillAlert ? "Disable Practice Alert Banner" : "Simulate Weather Alert Banner"}
       </button>
       <button class="btn btn-outline btn-full" id="sheetResetBagBtn" type="button" style="margin-bottom:8px;">Reset Bag Checklist</button>
-      <button class="btn btn-outline btn-full" id="sheetSignOutBtn" type="button" style="color:var(--crimson);">Sign Out</button>
+      <button class="btn btn-outline btn-full" id="sheetSignOutBtn" type="button" style="color:var(--crimson);">Log Out</button>
     `);
 
     document.getElementById("themeLightBtn").onclick = () => { state.theme = "light"; saveState(); applyTheme(); closeSheet(); render(); };
@@ -515,12 +554,7 @@
       toast("Checklist reset to defaults");
       render();
     };
-    document.getElementById("sheetSignOutBtn").onclick = () => {
-      state.profile = null;
-      saveState();
-      closeSheet();
-      render();
-    };
+    document.getElementById("sheetSignOutBtn").onclick = logout;
   }
 
   function openAddItemSheet() {
@@ -654,6 +688,7 @@
 
     document.getElementById("getStartedBtn").onclick = () => {
       state.showWelcome = false;
+      authMode = (state.accounts && state.accounts.length > 0) ? "signin" : "register";
       saveState();
       render();
     };
@@ -661,56 +696,78 @@
 
   function renderLogin() {
     bottomNav.classList.add("hidden");
+    const isSignIn = authMode === "signin";
+    const registeredCount = (state.accounts || []).length;
+
     appView.innerHTML = `
       <div style="padding:4px 4px 20px;">
         <div class="top-bar" style="margin-bottom:8px;">
           <button id="backToWelcome" class="btn btn-outline" type="button" style="padding:6px 10px;font-size:12px;">← Back</button>
-          <span style="font-size:11.5px;font-weight:700;color:var(--muted);">STEP 1 OF 1</span>
+          <span style="font-size:11.5px;font-weight:700;color:var(--muted);">${isSignIn ? "SIGN IN" : "REGISTER"}</span>
         </div>
 
-        <div class="hero-badge" style="margin:12px 0 14px;width:52px;height:52px;border-radius:15px;" aria-hidden="true">
+        <div class="hero-badge" style="margin:10px 0 12px;width:52px;height:52px;border-radius:15px;" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>
         </div>
 
-        <h1 style="margin:0;font-size:28px;letter-spacing:-0.8px;">Create Account</h1>
-        <p style="margin:4px 0 18px;color:var(--muted);font-size:13.5px;line-height:1.5;">
-          Register to save your household go-bag checklist, safety drills, and emergency contacts on this device.
+        <h1 style="margin:0;font-size:28px;letter-spacing:-0.8px;">${isSignIn ? "Welcome Back" : "Create Account"}</h1>
+        <p style="margin:4px 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5;">
+          ${isSignIn
+            ? "Sign in with your registered email and password to access your Bagora dashboard."
+            : "Register to save your household go-bag checklist, safety drills, and emergency contacts."}
         </p>
 
-        <form id="registerForm" novalidate>
-          <label class="field-label" for="regName">Full Name</label>
-          <input id="regName" class="field" type="text" placeholder="Enter your full name" autocomplete="name" required />
+        <div class="segmented" style="grid-template-columns:1fr 1fr;margin-bottom:14px;">
+          <button id="tabSignIn" class="seg-btn ${isSignIn ? "active" : ""}" type="button">Log In</button>
+          <button id="tabRegister" class="seg-btn ${!isSignIn ? "active" : ""}" type="button">Register</button>
+        </div>
 
-          <label class="field-label" for="regEmail">Email Address</label>
-          <input id="regEmail" class="field" type="email" placeholder="you@example.com" autocomplete="email" required />
+        <form id="authForm" novalidate>
+          ${!isSignIn ? `
+            <label class="field-label" for="authName">Full Name</label>
+            <input id="authName" class="field" type="text" placeholder="Enter your full name" autocomplete="name" required />
+          ` : ""}
 
-          <label class="field-label" for="regPassword">Password</label>
+          <label class="field-label" for="authEmail">Email Address</label>
+          <input id="authEmail" class="field" type="email" placeholder="you@example.com" autocomplete="email" required />
+
+          <label class="field-label" for="authPassword">Password</label>
           <div class="password-wrap">
-            <input id="regPassword" class="field" type="password" placeholder="At least 6 characters" autocomplete="new-password" required />
+            <input id="authPassword" class="field" type="password" placeholder="${isSignIn ? "Enter your password" : "At least 6 characters"}" autocomplete="${isSignIn ? "current-password" : "new-password"}" required />
             <button id="togglePwBtn" class="pw-toggle" type="button">Show</button>
           </div>
 
-          <div id="regError" class="field-error hidden" role="alert"></div>
+          <div id="authError" class="field-error hidden" role="alert"></div>
 
-          <div class="field-label" style="margin-top:4px;">Household Size</div>
-          <div class="stepper">
-            <strong>${loginHousehold} ${loginHousehold === 1 ? "person" : "people"}</strong>
-            <div style="display:flex;gap:8px;">
-              <button id="hhDec" class="btn btn-outline" type="button" style="padding:5px 12px;">−</button>
-              <button id="hhInc" class="btn btn-outline" type="button" style="padding:5px 12px;">+</button>
+          ${!isSignIn ? `
+            <div class="field-label" style="margin-top:4px;">Household Size</div>
+            <div class="stepper">
+              <strong>${loginHousehold} ${loginHousehold === 1 ? "person" : "people"}</strong>
+              <div style="display:flex;gap:8px;">
+                <button id="hhDec" class="btn btn-outline" type="button" style="padding:5px 12px;">−</button>
+                <button id="hhInc" class="btn btn-outline" type="button" style="padding:5px 12px;">+</button>
+              </div>
             </div>
-          </div>
+          ` : ""}
 
-          <button id="loginGo" class="btn btn-primary btn-full welcome-cta" type="submit">Create Account</button>
+          <button id="authSubmitBtn" class="btn btn-primary btn-full welcome-cta" type="submit">
+            ${isSignIn ? "Log In" : "Create Account"}
+          </button>
         </form>
+
+        ${isSignIn && registeredCount === 0 ? `
+          <p style="font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0;">
+            No local account yet — switch to <strong>Register</strong> to create one.
+          </p>
+        ` : ""}
 
         <button id="loginGuest" class="btn btn-link btn-full" type="button" style="margin-top:8px;">Continue as Guest</button>
       </div>
     `;
 
-    const pwInput = document.getElementById("regPassword");
+    const pwInput = document.getElementById("authPassword");
     const toggleBtn = document.getElementById("togglePwBtn");
-    const errBox = document.getElementById("regError");
+    const errBox = document.getElementById("authError");
 
     function showError(msg) {
       errBox.textContent = msg;
@@ -722,29 +779,72 @@
       saveState();
       render();
     };
+    document.getElementById("tabSignIn").onclick = () => { authMode = "signin"; renderLogin(); };
+    document.getElementById("tabRegister").onclick = () => { authMode = "register"; renderLogin(); };
+
     toggleBtn.onclick = () => {
       const hidden = pwInput.type === "password";
       pwInput.type = hidden ? "text" : "password";
       toggleBtn.textContent = hidden ? "Hide" : "Show";
     };
-    document.getElementById("hhDec").onclick = () => { if (loginHousehold > 1) { loginHousehold--; renderLogin(); } };
-    document.getElementById("hhInc").onclick = () => { if (loginHousehold < 12) { loginHousehold++; renderLogin(); } };
 
-    document.getElementById("registerForm").onsubmit = (e) => {
+    if (!isSignIn) {
+      document.getElementById("hhDec").onclick = () => { if (loginHousehold > 1) { loginHousehold--; renderLogin(); } };
+      document.getElementById("hhInc").onclick = () => { if (loginHousehold < 12) { loginHousehold++; renderLogin(); } };
+    }
+
+    document.getElementById("authForm").onsubmit = async (e) => {
       e.preventDefault();
       errBox.classList.add("hidden");
-      const name = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const password = pwInput.value;
 
-      if (!name) return showError("Please enter your full name.");
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return showError("Please enter a valid email address.");
       }
+
+      if (isSignIn) {
+        if (!password) return showError("Please enter your password.");
+        const account = findAccount(email);
+        if (!account) {
+          return showError("No account found for this email. Please register first.");
+        }
+        const computed = await hashPassword(password, account.salt);
+        if (computed !== account.passwordHash) {
+          return showError("Incorrect password. Please try again.");
+        }
+        state.profile = {
+          name: account.name,
+          email: account.email,
+          householdSize: account.householdSize,
+          registered: true,
+        };
+        saveState();
+        toast(`Welcome back, ${account.name}`);
+        render();
+        return;
+      }
+
+      // Registration flow
+      const name = document.getElementById("authName").value.trim();
+      if (!name) return showError("Please enter your full name.");
       if (password.length < 6) {
         return showError("Password must be at least 6 characters.");
       }
+      if (findAccount(email)) {
+        return showError("An account with this email already exists. Switch to Log In.");
+      }
 
+      const salt = makeSalt();
+      const passwordHash = await hashPassword(password, salt);
+      const newAccount = {
+        name,
+        email,
+        householdSize: loginHousehold,
+        salt,
+        passwordHash,
+      };
+      state.accounts = [...(state.accounts || []), newAccount];
       state.profile = {
         name,
         email,
@@ -752,7 +852,7 @@
         registered: true,
       };
       saveState();
-      toast("Account created successfully");
+      toast("Account created & signed in");
       render();
     };
 
