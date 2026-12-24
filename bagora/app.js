@@ -50,36 +50,60 @@
       id: "flood",
       icon: "🌊",
       shortTitle: "Flood",
-      title: "Flood & Flash Flood",
+      title: "Flood Preparedness & Safety",
       hint: "Turn around, don't drown",
       summary:
         "Overflow of water onto normally dry land from heavy rain, river swell, or storm surge. Just 15 cm of moving water can knock down an adult.",
       overview:
-        "Flash floods can develop within minutes of intense upstream rain or dam release, carrying hidden debris, sewage, and live electrical hazards. 30 cm (1 foot) of moving water can float most vehicles.",
+        "Flash floods can develop within minutes of intense upstream rain or dam release, carrying hidden debris, sewage, and live electrical hazards. Preparation before rain begins—and never entering moving water—saves lives.",
       warningSigns: [
         "Intense rainfall upstream or continuous heavy downpours for hours",
         "Rapidly rising street drains, streams, or muddy water runoff",
-        "Official flash flood watch or evacuation advisory",
+        "Official flash flood watch, warning, or dam-release advisory",
+      ],
+      safetyFacts: [
+        { metric: "15 cm (6 in)", detail: "Moving water can knock an adult off their feet" },
+        { metric: "30 cm (1 ft)", detail: "Moving water can float and stall most passenger cars" },
+        { metric: "60 cm (2 ft)", detail: "Rushing water can sweep away SUVs and pickup trucks" },
       ],
       before: [
-        "Move essential documents, medicines, and electronics to upper shelves.",
-        "Keep your Bagora go-bag near the exit inside sealed waterproof pouches.",
-        "Identify the fastest route to higher ground from both home and work.",
-        "Clear roof gutters and nearby storm drains if safe to do so.",
+        "Pack your Bagora go-bag with 3 days of sealed water, ready food, medicines, flashlight, and IDs in waterproof pouches.",
+        "Move valuables, electronics, chemicals, and important documents to upper floors or high shelves.",
+        "Identify the fastest evacuation route to higher ground from home, school, and work.",
+        "Learn how to shut off main electricity, gas, and water valves before floodwater reaches your home.",
+        "Clear roof gutters, downspouts, and nearby street storm drains if safe to do so.",
+        "Keep your vehicle fuel tank at least half-full and park away from low-lying creeks or basements.",
       ],
       during: [
-        "Move immediately to higher ground if water begins rising.",
-        "Avoid walking, wading, or driving through any flooded road or underpass.",
-        "Turn off main electricity at the breaker if water enters and it is safe to reach.",
+        "Evacuate immediately to higher ground if authorities advise or water begins rising.",
+        "Never walk, swim, or drive through floodwaters—turn around, don't drown.",
+        "Stay away from bridges over fast-moving water, storm drains, and downed power lines.",
+        "Turn off main electricity at the breaker if water enters your home and the panel is dry and safe to reach.",
+        "If trapped inside a rising flood, move to the highest floor or roof (never a closed attic) and signal with a flashlight or whistle.",
       ],
       after: [
-        "Return home only after authorities issue an official all-clear.",
-        "Treat all floodwater as contaminated—wash hands and disinfect surfaces.",
-        "Boil or use purification tablets until municipal water is declared safe.",
+        "Return home only after local authorities declare the area safe and structurally sound.",
+        "Avoid all standing floodwater—it often hides sharp debris, sewage, and live electrical currents.",
+        "Boil tap water or use purification tablets until municipal water is officially cleared.",
+        "Have a qualified electrician inspect wet outlets, breakers, and appliances before restoring power.",
+        "Photograph waterlines and damage for relief/insurance claims, and discard food or medicines touched by floodwater.",
       ],
-      dos: ["Evacuate early before roads flood", "Carry waterproof IDs & meds", "Monitor official radio"],
-      donts: ["Never drive around barricades", "Do not touch wet switches", "Keep children away from drains"],
-      items: ["Sealed drinking water", "Water purification tablets", "Government IDs & waterproof pouch"],
+      dos: [
+        "Evacuate early before roads submerge",
+        "Carry waterproof IDs, cash & meds",
+        "Monitor official battery radio alerts",
+      ],
+      donts: [
+        "Never drive around road barricades",
+        "Never touch wet electrical switches",
+        "Never let children play near drains",
+      ],
+      items: [
+        "Sealed drinking water (3L/person/day)",
+        "Water purification tablets",
+        "Government IDs in waterproof pouch",
+        "Waterproof LED flashlight & whistle",
+      ],
     },
     {
       id: "cyclone",
@@ -1422,6 +1446,20 @@
             <ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--muted);">
               ${g.warningSigns.map((w) => `<li>${w}</li>`).join("")}
             </ul>
+          </div>
+        ` : ""}
+
+        ${guidePhase === "during" && g.safetyFacts ? `
+          <div class="card">
+            <strong style="font-size:13px;display:block;margin-bottom:8px;">Critical Safety Thresholds</strong>
+            <div class="tip-list">
+              ${g.safetyFacts.map((f) => `
+                <div class="tip-item">
+                  <span class="tip-num" style="width:auto;padding:0 8px;border-radius:8px;">${f.metric}</span>
+                  <span>${f.detail}</span>
+                </div>
+              `).join("")}
+            </div>
           </div>
         ` : ""}
 
