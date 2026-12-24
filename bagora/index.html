@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f6b6e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Bagora — Disaster Management Mobile App</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <aside class="desktop-panel">
+      <div class="pill-badge">BAGORA • HTML / CSS / JS PWA</div>
+      <h1>Bagora</h1>
+      <p>An offline-first Disaster Management mobile application built purely with HTML, CSS, and JavaScript. Prepare your emergency go-bag, study safety procedures, take readiness drills, and keep emergency contacts within reach.</p>
+      <div class="desktop-actions">
+        <button id="sideThemeBtn" class="side-btn" type="button">Toggle Light / Dark Theme</button>
+        <button id="sideAlertBtn" class="side-btn" type="button">Simulate Weather Advisory</button>
+        <button id="sideSosBtn" class="side-btn danger" type="button">Open Emergency SOS</button>
+      </div>
+      <div class="side-info">
+        <strong>Installable Mobile App</strong>
+        <span>Serve this folder over localhost or HTTPS and use "Add to Home Screen" on Android or iOS for full offline PWA support.</span>
+      </div>
+    </aside>
+
+    <main class="mobile-frame" aria-label="Bagora mobile application">
+      <div class="status-bar" aria-hidden="true">
+        <span id="statusClock">13:10</span>
+        <span class="camera-notch"></span>
+        <span id="onlineBadge">READY</span>
+      </div>
+
+      <section id="appView" class="app-view" aria-live="polite"></section>
+
+      <nav id="bottomNav" class="bottom-nav hidden" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="home" type="button">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-tab="bag" type="button">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span>Bag</span>
+        </button>
+        <button class="nav-item" data-tab="guides" type="button">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          <span>Guides</span>
+        </button>
+        <button class="nav-item" data-tab="contacts" type="button">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span>Contacts</span>
+        </button>
+      </nav>
+
+      <div id="sheetBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="sheetBody" class="sheet-body"></div>
+      </div>
+
+      <div id="strobeOverlay" class="strobe-overlay hidden" aria-label="Emergency visual beacon">
+        <div class="strobe-content">
+          <div class="strobe-label">SOS BEACON ACTIVE</div>
+          <p>Wave phone steadily to attract rescuers. Tap below to stop.</p>
+          <button id="stopStrobeBtn" class="btn btn-light" type="button">Stop Beacon</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

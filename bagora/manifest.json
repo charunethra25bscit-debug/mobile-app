@@ -1,0 +1,18 @@
+{
+  "name": "Bagora — Disaster Preparedness",
+  "short_name": "Bagora",
+  "description": "Offline-first disaster preparedness mobile app with emergency go-bag checklists, disaster guides, safety procedures, quizzes, and emergency contacts.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1316",
+  "theme_color": "#0f6b6e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

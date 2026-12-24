@@ -1,0 +1,1189 @@
+(() => {
+  const STORAGE_KEY = "bagora_webapp_v1";
+
+  const CATEGORIES = [
+    { id: "waterFood", label: "Water & Food" },
+    { id: "firstAid", label: "First Aid" },
+    { id: "documents", label: "Documents" },
+    { id: "tools", label: "Tools & Gear" },
+    { id: "warmth", label: "Warmth" },
+    { id: "family", label: "Kids & Pets" },
+  ];
+
+  const GUIDES = [
+    {
+      id: "earthquake",
+      icon: "🌍",
+      shortTitle: "Earthquake",
+      title: "Earthquake Safety",
+      hint: "Drop, Cover, Hold On",
+      summary:
+        "Most injuries happen from falling debris and broken glass—not building collapse. Practice Drop, Cover, and Hold On.",
+      warningSigns: [
+        "Sudden rumbling or rolling floor motion",
+        "Swinging light fixtures and rattling windows",
+        "Official seismic alert on your phone",
+      ],
+      before: [
+        "Anchor heavy shelves, TVs, and water heaters to wall studs.",
+        "Identify safe cover under sturdy tables away from windows.",
+        "Keep sturdy shoes and an LED flashlight beside every bed.",
+        "Practice Drop, Cover, and Hold On with your household twice a year.",
+      ],
+      during: [
+        "DROP onto hands and knees before shaking knocks you down.",
+        "COVER your head and neck under a sturdy table or desk.",
+        "HOLD ON until shaking completely stops—do not run outside.",
+        "If outdoors, move to an open spot away from buildings and power lines.",
+      ],
+      after: [
+        "Expect aftershocks and be ready to take cover again.",
+        "Check for gas leaks; evacuate immediately if you smell gas.",
+        "Use SMS instead of voice calls to keep lines clear for rescue.",
+      ],
+      dos: ["Protect head & neck immediately", "Stay indoors until shaking stops", "Check on neighbors"],
+      donts: ["Do not stand in doorways", "Do not use elevators", "Do not light matches near gas"],
+      items: ["Emergency whistle", "Sturdy closed-toe shoes", "LED flashlight + spare batteries"],
+    },
+    {
+      id: "flood",
+      icon: "🌊",
+      shortTitle: "Flood",
+      title: "Flood & Flash Flood",
+      hint: "Turn around, don't drown",
+      summary:
+        "Flash floods rise in minutes. Just 15 cm of moving water can knock down an adult, and 30 cm can sweep a car.",
+      warningSigns: [
+        "Intense rainfall upstream or for several consecutive hours",
+        "Rapidly rising drains, streams, or muddy water runoff",
+        "Official flash flood watch or warning alert",
+      ],
+      before: [
+        "Move valuables, electronics, and IDs to higher shelves.",
+        "Keep your Bagora go-bag near the exit in waterproof pouches.",
+        "Identify the fastest high-ground route from home and work.",
+      ],
+      during: [
+        "Move immediately to higher ground if water begins rising.",
+        "Avoid walking, wading, or driving through any flooded road.",
+        "Turn off main electricity if water enters and it is safe to reach.",
+      ],
+      after: [
+        "Return home only after authorities issue an all-clear.",
+        "Treat all floodwater as contaminated—wash hands thoroughly.",
+        "Boil or purify drinking water until municipal clearance.",
+      ],
+      dos: ["Evacuate early", "Carry waterproof IDs", "Monitor official radio"],
+      donts: ["Never drive around barricades", "Do not touch wet switches", "Keep kids away from drains"],
+      items: ["Water purification tablets", "ID proofs & passport copies", "Rain poncho / waterproof shell"],
+    },
+    {
+      id: "cyclone",
+      icon: "🌀",
+      shortTitle: "Cyclone",
+      title: "Cyclone & High Winds",
+      hint: "Shelter inland early",
+      summary:
+        "Cyclones bring destructive winds, storm surge, and heavy rain. Coastal zones should evacuate early.",
+      warningSigns: [
+        "Falling barometric pressure and intensifying gusts",
+        "High coastal swells, rough surf, and dark cloud bands",
+        "Official cyclone alert or evacuation order",
+      ],
+      before: [
+        "Charge phones, power banks, and lanterns to 100%.",
+        "Secure loose outdoor objects, flowerpots, and roof sheets.",
+        "Store 72 hours of clean drinking water per person.",
+      ],
+      during: [
+        "Stay in an interior windowless room on the lowest safe floor.",
+        "Unplug non-essential appliances against power surges.",
+        "Never step outside during the calm eye—winds return violently.",
+      ],
+      after: [
+        "Wait for the official all-clear before leaving shelter.",
+        "Avoid fallen trees, broken glass, and downed power lines.",
+        "Photograph damage before beginning repairs.",
+      ],
+      dos: ["Follow evacuation notices early", "Keep radio tuned", "Stay clear of glass"],
+      donts: ["Do not go outside during the eye", "Avoid coastal roads", "Do not rely only on Wi-Fi"],
+      items: ["Hand-crank / battery radio", "Drinking water (3L/person/day)", "Multi-tool & duct tape"],
+    },
+    {
+      id: "fire",
+      icon: "🔥",
+      shortTitle: "Fire",
+      title: "Fire & Wildfire Smoke",
+      hint: "Get low and go",
+      summary:
+        "Smoke and toxic gases spread faster than flames. Know two exits from every room and close doors behind you.",
+      warningSigns: [
+        "Smoke smell, haze, falling ash, or glowing horizon",
+        "Smoke alarm sounding or warm closed door handle",
+        "Dry, windy red-flag fire weather warnings",
+      ],
+      before: [
+        "Test smoke alarms monthly and keep an extinguisher handy.",
+        "Clear dry leaves and clutter within 1.5 m of exterior walls.",
+        "Pack N95 masks in your Bagora kit for heavy smoke.",
+      ],
+      during: [
+        "Alert everyone and evacuate immediately—leave belongings.",
+        "Check closed doors with the back of your hand before opening.",
+        "Stay low beneath smoke where the air is cooler and cleaner.",
+      ],
+      after: [
+        "Never re-enter a burned building until cleared by fire officials.",
+        "Wear an N95 mask outdoors if smoke haze lingers.",
+        "Seek medical care for burns or smoke inhalation.",
+      ],
+      dos: ["Close doors behind you", "Use stairs only", "Meet at your family safe point"],
+      donts: ["Never use elevators", "Never re-enter for valuables", "No water on grease fires"],
+      items: ["N95 / dust masks", "Emergency whistle", "First aid kit (bandages, antiseptic)"],
+    },
+    {
+      id: "heatwave",
+      icon: "☀️",
+      shortTitle: "Heatwave",
+      title: "Extreme Heatwave",
+      hint: "Hydrate & cool down",
+      summary:
+        "Prolonged heat can trigger heat exhaustion or heatstroke. Check on elders and hydrate before feeling thirsty.",
+      warningSigns: [
+        "Dizziness, nausea, heavy sweating, or muscle cramps",
+        "Multiple days far above seasonal high temperatures",
+        "Confusion or hot dry skin (call medical help immediately)",
+      ],
+      before: [
+        "Stock ORS electrolyte sachets and cool drinking water.",
+        "Prepare shades or curtains for sun-facing windows.",
+        "Locate nearby public cooling centers.",
+      ],
+      during: [
+        "Stay indoors during peak heat (11 AM – 4 PM) when possible.",
+        "Sip water frequently and wear loose, light-colored cotton.",
+        "Cool down with wet towels on wrists, neck, and armpits.",
+      ],
+      after: [
+        "Continue hydrating into the evening as heat eases.",
+        "Ventilate rooms once outdoor air is cooler than inside.",
+        "Check in on vulnerable neighbors daily.",
+      ],
+      dos: ["Use ORS when sweating heavily", "Wear a wide hat outdoors", "Rest in shade"],
+      donts: ["Never leave kids/pets in cars", "Limit excess caffeine", "Avoid midday workouts"],
+      items: ["ORS / electrolyte sachets", "Drinking water (3L/person/day)", "Hygiene wipes & sanitizer"],
+    },
+    {
+      id: "outage",
+      icon: "⚡",
+      shortTitle: "Outage",
+      title: "Power Outage Safety",
+      hint: "Preserve power & food",
+      summary:
+        "Extended blackouts affect lighting, refrigeration, medical devices, and water pumps. Prepare backups ahead of storms.",
+      warningSigns: [
+        "Flickering lights during storms or peak grid demand",
+        "Utility notice for rolling outages or repair work",
+        "Sudden loss of street lighting and Wi-Fi",
+      ],
+      before: [
+        "Keep a 20,000 mAh power bank charged monthly.",
+        "Freeze water bottles to help keep the fridge cold longer.",
+        "Know manual release levers for electric gates or doors.",
+      ],
+      during: [
+        "Use LED flashlights instead of open-flame candles.",
+        "Keep fridge and freezer doors closed as much as possible.",
+        "Unplug sensitive appliances to avoid return power surges.",
+      ],
+      after: [
+        "Turn appliances back on one by one once power stabilizes.",
+        "Discard perishable food kept above 4°C for more than 4 hours.",
+        "Recharge power banks and check spare batteries.",
+      ],
+      dos: ["Check on elderly neighbors", "Use battery lanterns", "Keep small emergency cash"],
+      donts: ["Never run generators indoors", "No unattended candles", "Don't reopen fridge often"],
+      items: ["Charged power bank & cables", "LED flashlight + spare batteries", "Emergency cash (small bills)"],
+    },
+  ];
+
+  const QUIZ = [
+    {
+      q: "During an earthquake while indoors, what is the safest immediate action?",
+      options: [
+        "Run outside through the nearest exit",
+        "Drop, Cover under a sturdy table, and Hold On",
+        "Stand inside a doorway",
+        "Take the elevator to the ground floor",
+      ],
+      answer: 1,
+      explain: "Running outside exposes you to falling glass and debris. Drop, Cover, and Hold On protects your head and neck.",
+    },
+    {
+      q: "How much moving floodwater can knock an adult off their feet?",
+      options: ["15 cm (6 inches)", "60 cm (2 feet)", "1 meter (3.3 feet)", "Only chest-deep water"],
+      answer: 0,
+      explain: "Just 15 cm (6 inches) of fast-moving water can knock you down. Always turn around and avoid flooded paths.",
+    },
+    {
+      q: "In a cyclone, what should you do during the calm 'eye' of the storm?",
+      options: [
+        "Go outside and start cleaning debris",
+        "Drive to inspect coastal damage",
+        "Remain safely indoors—fierce winds will return",
+        "Open all windows permanently",
+      ],
+      answer: 2,
+      explain: "The calm eye is temporary; the opposite eyewall brings sudden, destructive winds from the reverse direction.",
+    },
+    {
+      q: "How should you move through a smoke-filled corridor during a fire?",
+      options: [
+        "Walk upright as fast as possible",
+        "Stay low / crawl beneath the smoke",
+        "Wait in the elevator lobby",
+        "Open all doors to ventilate the fire",
+      ],
+      answer: 1,
+      explain: "Heat and toxic smoke rise. Cooler, cleaner air stays closest to the floor—and closing doors slows fire spread.",
+    },
+    {
+      q: "Which whistle pattern is universally recognized as a distress signal?",
+      options: [
+        "One long continuous blast",
+        "Three short blasts, repeated",
+        "Random rapid whistling",
+        "Two soft whistles",
+      ],
+      answer: 1,
+      explain: "Three short blasts (pause and repeat) is the standard emergency distress signal.",
+    },
+    {
+      q: "How much drinking water per person per day is recommended in a 72-hour go-bag?",
+      options: ["0.5 liters", "1 liter", "3 liters", "10 liters"],
+      answer: 2,
+      explain: "Plan at least 3 liters of safe drinking water per person per day for drinking and basic sanitation.",
+    },
+  ];
+
+  function createDefaultState() {
+    return {
+      theme: "light",
+      drillAlert: false,
+      profile: null,
+      checklist: [
+        { id: "wf-1", title: "Drinking water (3L per person/day)", category: "waterFood", priority: "essential", qty: "9L", note: "Rotate every 6 months", packed: true, custom: false },
+        { id: "wf-2", title: "Non-perishable ready meals", category: "waterFood", priority: "essential", qty: "3 days", note: "Canned goods & energy bars", packed: true, custom: false },
+        { id: "wf-3", title: "Manual can opener & utensils", category: "waterFood", priority: "essential", qty: "1 set", note: "", packed: true, custom: false },
+        { id: "wf-4", title: "Water purification tablets", category: "waterFood", priority: "recommended", qty: "1 pack", note: "Backup if tap fails", packed: false, custom: false },
+        { id: "fa-1", title: "First aid kit (bandages, antiseptic)", category: "firstAid", priority: "essential", qty: "1", note: "Gauze, tape, tweezers, gloves", packed: true, custom: false },
+        { id: "fa-2", title: "Prescription meds (7-day supply)", category: "firstAid", priority: "essential", qty: "7 days", note: "Keep Rx copy sealed", packed: false, custom: false },
+        { id: "fa-3", title: "ORS / electrolyte sachets", category: "firstAid", priority: "recommended", qty: "6", note: "Essential for heatwaves", packed: false, custom: false },
+        { id: "fa-4", title: "N95 / dust masks", category: "firstAid", priority: "essential", qty: "4", note: "For smoke or debris dust", packed: true, custom: false },
+        { id: "dc-1", title: "ID proofs & passport copies", category: "documents", priority: "essential", qty: "1 set", note: "Waterproof pouch + USB", packed: true, custom: false },
+        { id: "dc-2", title: "Insurance & medical card copies", category: "documents", priority: "recommended", qty: "1 set", note: "", packed: false, custom: false },
+        { id: "dc-3", title: "Emergency cash (small bills)", category: "documents", priority: "essential", qty: "Reserve", note: "Card terminals fail offline", packed: false, custom: false },
+        { id: "dc-4", title: "Printed emergency contact card", category: "documents", priority: "essential", qty: "1", note: "Backup if phone dies", packed: false, custom: false },
+        { id: "tg-1", title: "LED flashlight + spare batteries", category: "tools", priority: "essential", qty: "2 sets", note: "", packed: true, custom: false },
+        { id: "tg-2", title: "Charged power bank & cables", category: "tools", priority: "essential", qty: "20,000 mAh", note: "Top up monthly", packed: true, custom: false },
+        { id: "tg-3", title: "Emergency whistle", category: "tools", priority: "essential", qty: "1", note: "3 short blasts for help", packed: true, custom: false },
+        { id: "tg-4", title: "Hand-crank / battery radio", category: "tools", priority: "recommended", qty: "1", note: "Offline official broadcasts", packed: false, custom: false },
+        { id: "tg-5", title: "Multi-tool & duct tape", category: "tools", priority: "recommended", qty: "1", note: "", packed: false, custom: false },
+        { id: "wc-1", title: "Rain poncho / waterproof shell", category: "warmth", priority: "essential", qty: "1 each", note: "", packed: true, custom: false },
+        { id: "wc-2", title: "Thermal emergency blanket", category: "warmth", priority: "essential", qty: "2", note: "Mylar foil blanket", packed: false, custom: false },
+        { id: "wc-3", title: "Sturdy closed-toe shoes", category: "warmth", priority: "essential", qty: "1 pair", note: "Keep beside bed", packed: false, custom: false },
+        { id: "kp-1", title: "Hygiene wipes & sanitizer", category: "family", priority: "essential", qty: "1 pack", note: "", packed: true, custom: false },
+        { id: "kp-2", title: "Pet food / infant essentials", category: "family", priority: "optional", qty: "3 days", note: "Adjust for household", packed: false, custom: false },
+      ],
+      contacts: [
+        { id: "srv-112", name: "All-in-One Emergency", role: "Police / Fire / Ambulance", phone: "112", service: true, ice: false },
+        { id: "srv-108", name: "Medical Ambulance", role: "Emergency Medical Services", phone: "108", service: true, ice: false },
+        { id: "srv-101", name: "Fire & Rescue", role: "Fire Department", phone: "101", service: true, ice: false },
+        { id: "srv-1078", name: "Disaster Control", role: "Evacuation Helpline", phone: "1078", service: true, ice: false },
+        { id: "ice-1", name: "Ananya Rao", role: "Family (Primary ICE)", phone: "+91 98400 11223", service: false, ice: true },
+        { id: "ice-2", name: "Dr. Karthik Menon", role: "Family Physician", phone: "+91 98400 44556", service: false, ice: true },
+        { id: "ice-3", name: "Suresh Kumar", role: "Neighbor / Floor Warden", phone: "+91 98400 77889", service: false, ice: false },
+      ],
+      drillSteps: {},
+      meetingPrimary: "Community Park North Gate",
+      meetingBackup: "District High School Courtyard",
+      bestQuizScore: null,
+    };
+  }
+
+  let state = loadState();
+  let activeTab = "home";
+  let selectedGuideId = null;
+  let guidePhase = "before";
+  let showQuiz = false;
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizPicked = null;
+  let bagCategory = "all";
+  let bagStatus = "all";
+  let bagQuery = "";
+  let guideQuery = "";
+  let loginHousehold = 2;
+  let lastCoords = null;
+
+  const appView = document.getElementById("appView");
+  const bottomNav = document.getElementById("bottomNav");
+  const sheetBackdrop = document.getElementById("sheetBackdrop");
+  const sheetBody = document.getElementById("sheetBody");
+  const strobeOverlay = document.getElementById("strobeOverlay");
+  const toastEl = document.getElementById("toast");
+  const clockEl = document.getElementById("statusClock");
+  const onlineBadge = document.getElementById("onlineBadge");
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultState();
+      return { ...createDefaultState(), ...JSON.parse(raw) };
+    } catch {
+      return createDefaultState();
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    clockEl.textContent = `${hh}:${mm}`;
+    onlineBadge.textContent = navigator.onLine ? "READY" : "OFFLINE";
+  }
+
+  function toast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.remove("hidden");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toastEl.classList.add("hidden"), 2400);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function getInitials(name) {
+    const parts = (name || "B").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "B";
+    if (parts.length === 1) return parts[0][0].toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function getReadiness() {
+    const total = state.checklist.length;
+    const packed = state.checklist.filter((i) => i.packed).length;
+    const pct = total ? Math.round((packed / total) * 100) : 0;
+    const essTotal = state.checklist.filter((i) => i.priority === "essential").length;
+    const essPacked = state.checklist.filter((i) => i.priority === "essential" && i.packed).length;
+    return { total, packed, pct, essTotal, essPacked };
+  }
+
+  function ringMarkup(pct) {
+    const r = 44;
+    const c = 2 * Math.PI * r;
+    const dash = c * (1 - pct / 100);
+    const color = pct >= 80 ? "#16794b" : pct >= 45 ? "var(--primary)" : "#d97706";
+    return `
+      <div class="ring-box">
+        <svg width="108" height="108" viewBox="0 0 108 108">
+          <circle cx="54" cy="54" r="${r}" fill="none" stroke="var(--surface-alt)" stroke-width="10"/>
+          <circle cx="54" cy="54" r="${r}" fill="none" stroke="${color}" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${dash}"
+            transform="rotate(-90 54 54)"/>
+        </svg>
+        <div class="ring-label">
+          <strong>${pct}%</strong>
+          <small>READY</small>
+        </div>
+      </div>
+    `;
+  }
+
+  function openSheet(html) {
+    sheetBody.innerHTML = `<div class="sheet-handle"></div>${html}`;
+    sheetBackdrop.classList.remove("hidden");
+  }
+
+  function closeSheet() {
+    sheetBackdrop.classList.add("hidden");
+    sheetBody.innerHTML = "";
+  }
+
+  function buildSosMessage() {
+    const name = state.profile?.name || "Bagora User";
+    const loc = lastCoords
+      ? ` GPS: ${lastCoords.lat.toFixed(5)}, ${lastCoords.lng.toFixed(5)}.`
+      : "";
+    return `SOS EMERGENCY from ${name} (via Bagora). I need urgent help. Planned safe meeting point: ${state.meetingPrimary}.${loc}`;
+  }
+
+  function openSosSheet() {
+    const msg = buildSosMessage();
+    openSheet(`
+      <h3 style="margin:0 0 4px;font-size:20px;">🚨 Emergency SOS</h3>
+      <p style="margin:0 0 14px;font-size:12.5px;color:var(--muted);">One-tap emergency actions and copyable alert message.</p>
+      <a href="tel:112" class="btn btn-danger btn-full" style="text-decoration:none;">Call Emergency Services (112)</a>
+      <div class="two-col" style="margin:10px 0 12px;">
+        <a href="tel:108" class="btn btn-outline" style="text-decoration:none;">Medical 108</a>
+        <a href="tel:101" class="btn btn-outline" style="text-decoration:none;">Fire 101</a>
+      </div>
+      <div class="two-col" style="margin-bottom:14px;">
+        <button class="btn btn-outline" id="gpsBtn" type="button">📍 Add GPS</button>
+        <button class="btn btn-outline" id="beaconBtn" type="button">🔦 SOS Beacon</button>
+      </div>
+      <div class="card" style="background:var(--surface-alt);margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:5px;">PREPARED EMERGENCY SMS</div>
+        <div id="sosMsgPreview" style="font-size:12.5px;line-height:1.45;">${escapeHtml(msg)}</div>
+        <button class="btn btn-link" id="copySosBtn" type="button" style="padding:8px 0 0;">Copy Message</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);text-align:center;margin:0 0 10px;">
+        Whistle tip: Blow 3 short blasts, pause, and repeat to signal rescuers.
+      </p>
+      <button class="btn btn-outline btn-full" id="closeSosBtn" type="button">Close</button>
+    `);
+
+    document.getElementById("copySosBtn").onclick = () => {
+      navigator.clipboard?.writeText(buildSosMessage()).catch(() => {});
+      toast("SOS message copied to clipboard");
+    };
+    document.getElementById("beaconBtn").onclick = () => {
+      closeSheet();
+      strobeOverlay.classList.remove("hidden");
+    };
+    document.getElementById("gpsBtn").onclick = () => {
+      if (!navigator.geolocation) {
+        toast("Geolocation unavailable in this browser");
+        return;
+      }
+      toast("Fetching GPS coordinates...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          lastCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          document.getElementById("sosMsgPreview").textContent = buildSosMessage();
+          toast("GPS coordinates attached");
+        },
+        () => toast("Location permission denied or unavailable")
+      );
+    };
+    document.getElementById("closeSosBtn").onclick = closeSheet;
+  }
+
+  function openProfileSheet() {
+    const p = state.profile;
+    openSheet(`
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div class="avatar-btn" style="width:46px;height:46px;font-size:16px;">${getInitials(p?.name)}</div>
+        <div>
+          <strong style="font-size:16px;display:block;">${escapeHtml(p?.name || "Neighbor")}</strong>
+          <span style="font-size:12px;color:var(--muted);">Household of ${p?.householdSize || 1} • Offline Ready</span>
+        </div>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">APPEARANCE</div>
+      <div class="two-col" style="margin-bottom:14px;">
+        <button class="btn ${state.theme === "light" ? "btn-primary" : "btn-outline"}" id="themeLightBtn" type="button">Light</button>
+        <button class="btn ${state.theme === "dark" ? "btn-primary" : "btn-outline"}" id="themeDarkBtn" type="button">Dark</button>
+      </div>
+      <button class="btn btn-outline btn-full" id="sheetAlertBtn" type="button" style="margin-bottom:8px;">
+        ${state.drillAlert ? "Disable Practice Alert Banner" : "Simulate Weather Alert Banner"}
+      </button>
+      <button class="btn btn-outline btn-full" id="sheetResetBagBtn" type="button" style="margin-bottom:8px;">Reset Bag Checklist</button>
+      <button class="btn btn-outline btn-full" id="sheetSignOutBtn" type="button" style="color:var(--crimson);">Sign Out</button>
+    `);
+
+    document.getElementById("themeLightBtn").onclick = () => { state.theme = "light"; saveState(); applyTheme(); closeSheet(); render(); };
+    document.getElementById("themeDarkBtn").onclick = () => { state.theme = "dark"; saveState(); applyTheme(); closeSheet(); render(); };
+    document.getElementById("sheetAlertBtn").onclick = () => { state.drillAlert = !state.drillAlert; saveState(); closeSheet(); render(); };
+    document.getElementById("sheetResetBagBtn").onclick = () => {
+      state.checklist = createDefaultState().checklist;
+      saveState();
+      closeSheet();
+      toast("Checklist reset to defaults");
+      render();
+    };
+    document.getElementById("sheetSignOutBtn").onclick = () => {
+      state.profile = null;
+      saveState();
+      closeSheet();
+      render();
+    };
+  }
+
+  function openAddItemSheet() {
+    openSheet(`
+      <h3 style="margin:0 0 12px;font-size:18px;">Add Go-Bag Item</h3>
+      <input id="itemTitleIn" class="field" placeholder="Item name (e.g. Spare prescription glasses)" />
+      <div class="two-col">
+        <select id="itemCatIn" class="select">
+          ${CATEGORIES.map((c) => `<option value="${c.id}">${c.label}</option>`).join("")}
+        </select>
+        <input id="itemQtyIn" class="field" value="1" placeholder="Qty" />
+      </div>
+      <select id="itemPriIn" class="select">
+        <option value="essential">Essential</option>
+        <option value="recommended">Recommended</option>
+        <option value="optional">Optional</option>
+      </select>
+      <input id="itemNoteIn" class="field" placeholder="Note or expiry hint (optional)" />
+      <button id="saveItemBtn" class="btn btn-primary btn-full" type="button">Add to Bag</button>
+    `);
+    document.getElementById("saveItemBtn").onclick = () => {
+      const title = document.getElementById("itemTitleIn").value.trim();
+      if (!title) return toast("Please enter an item name");
+      state.checklist.unshift({
+        id: "custom-" + Date.now(),
+        title,
+        category: document.getElementById("itemCatIn").value,
+        priority: document.getElementById("itemPriIn").value,
+        qty: document.getElementById("itemQtyIn").value.trim() || "1",
+        note: document.getElementById("itemNoteIn").value.trim(),
+        packed: false,
+        custom: true,
+      });
+      saveState();
+      closeSheet();
+      toast("Item added to emergency bag");
+      render();
+    };
+  }
+
+  function openContactSheet(existing = null) {
+    openSheet(`
+      <h3 style="margin:0 0 12px;font-size:18px;">${existing ? "Edit Contact" : "Add Emergency Contact"}</h3>
+      <input id="cNameIn" class="field" placeholder="Full name" value="${escapeHtml(existing?.name || "")}" />
+      <input id="cRoleIn" class="field" placeholder="Relationship / Role (e.g. Sister, Doctor)" value="${escapeHtml(existing?.role || "")}" />
+      <input id="cPhoneIn" class="field" placeholder="Phone number" value="${escapeHtml(existing?.phone || "")}" />
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 14px;">
+        <input id="cIceIn" type="checkbox" ${existing ? (existing.ice ? "checked" : "") : "checked"} />
+        Mark as ICE (In Case of Emergency)
+      </label>
+      <button id="saveContactBtn" class="btn btn-primary btn-full" type="button">${existing ? "Update Contact" : "Save Contact"}</button>
+    `);
+    document.getElementById("saveContactBtn").onclick = () => {
+      const name = document.getElementById("cNameIn").value.trim();
+      const phone = document.getElementById("cPhoneIn").value.trim();
+      if (!name || !phone) return toast("Name and phone number are required");
+      const role = document.getElementById("cRoleIn").value.trim() || "Emergency Contact";
+      const ice = document.getElementById("cIceIn").checked;
+      if (existing) {
+        existing.name = name;
+        existing.role = role;
+        existing.phone = phone;
+        existing.ice = ice;
+        toast("Contact updated");
+      } else {
+        state.contacts.push({
+          id: "c-" + Date.now(),
+          name,
+          role,
+          phone,
+          service: false,
+          ice,
+        });
+        toast("Contact saved offline");
+      }
+      saveState();
+      closeSheet();
+      render();
+    };
+  }
+
+  function openMeetingPointsSheet() {
+    openSheet(`
+      <h3 style="margin:0 0 12px;font-size:18px;">Family Meeting Points</h3>
+      <input id="mpPrimaryIn" class="field" placeholder="Primary safe point" value="${escapeHtml(state.meetingPrimary)}" />
+      <input id="mpBackupIn" class="field" placeholder="Backup safe point" value="${escapeHtml(state.meetingBackup)}" />
+      <button id="saveMpBtn" class="btn btn-primary btn-full" type="button">Save Locations</button>
+    `);
+    document.getElementById("saveMpBtn").onclick = () => {
+      state.meetingPrimary = document.getElementById("mpPrimaryIn").value.trim() || "Community Park North Gate";
+      state.meetingBackup = document.getElementById("mpBackupIn").value.trim() || "District High School Courtyard";
+      saveState();
+      closeSheet();
+      toast("Meeting points updated");
+      render();
+    };
+  }
+
+  function renderLogin() {
+    bottomNav.classList.add("hidden");
+    appView.innerHTML = `
+      <div style="padding:10px 4px 20px;">
+        <div class="hero-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <h1 style="margin:0;font-size:34px;letter-spacing:-1px;">Bagora</h1>
+        <p style="margin:4px 0 8px;color:var(--primary);font-weight:700;font-size:15.5px;">Prepare today. Stay safe together.</p>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.55;">
+          Build your emergency go-bag, understand disasters, follow step-by-step safety procedures, and keep critical contacts ready offline.
+        </p>
+        <div class="status-banner clear" style="margin-bottom:20px;">
+          <div>✅</div>
+          <div>
+            <strong>100% Offline-First</strong>
+            <span>Checklists, guides, and ICE contacts stay saved on this device.</span>
+          </div>
+        </div>
+        <input id="loginName" class="field" placeholder="Full Name (e.g. Charunethra S.)" />
+        <input id="loginEmail" class="field" type="email" placeholder="Email (optional)" />
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin:4px 0 6px;">Household size</div>
+        <div class="stepper">
+          <strong>${loginHousehold} ${loginHousehold === 1 ? "person" : "people"}</strong>
+          <div style="display:flex;gap:8px;">
+            <button id="hhDec" class="btn btn-outline" type="button" style="padding:5px 12px;">−</button>
+            <button id="hhInc" class="btn btn-outline" type="button" style="padding:5px 12px;">+</button>
+          </div>
+        </div>
+        <button id="loginGo" class="btn btn-primary btn-full" type="button">Start Preparing</button>
+        <button id="loginGuest" class="btn btn-link btn-full" type="button" style="margin-top:8px;">Continue as Guest</button>
+      </div>
+    `;
+    document.getElementById("hhDec").onclick = () => { if (loginHousehold > 1) { loginHousehold--; renderLogin(); } };
+    document.getElementById("hhInc").onclick = () => { if (loginHousehold < 12) { loginHousehold++; renderLogin(); } };
+    document.getElementById("loginGo").onclick = () => {
+      const name = document.getElementById("loginName").value.trim();
+      if (!name) return toast("Please enter your name");
+      state.profile = {
+        name,
+        email: document.getElementById("loginEmail").value.trim(),
+        householdSize: loginHousehold,
+      };
+      saveState();
+      render();
+    };
+    document.getElementById("loginGuest").onclick = () => {
+      state.profile = { name: "Guest User", email: "", householdSize: loginHousehold };
+      saveState();
+      render();
+    };
+  }
+
+  function renderHome() {
+    const { total, packed, pct, essPacked, essTotal } = getReadiness();
+    const iceCount = state.contacts.filter((c) => c.ice).length;
+
+    appView.innerHTML = `
+      <div class="top-bar">
+        <div>
+          <h2>Bagora</h2>
+          <div class="top-sub">Hello, ${escapeHtml(state.profile.name)}</div>
+        </div>
+        <button id="profileBtn" class="avatar-btn" type="button" title="Profile & Settings">${getInitials(state.profile.name)}</button>
+      </div>
+
+      <div class="status-banner ${state.drillAlert ? "alert" : "clear"}">
+        <div>${state.drillAlert ? "⚠️" : "🛡️"}</div>
+        <div>
+          <strong>${state.drillAlert ? "Drill Advisory: Heavy Rain Watch" : "Community Status: All Clear"}</strong>
+          <span>${state.drillAlert ? "Practice alert active. Review Flood safety steps & water supply." : `Offline readiness active for ${state.profile.householdSize} household members.`}</span>
+        </div>
+      </div>
+
+      <div class="card readiness-row">
+        ${ringMarkup(pct)}
+        <div style="flex:1;">
+          <strong style="font-size:17px;display:block;margin-bottom:3px;">Emergency Go-Bag</strong>
+          <div style="font-size:13px;color:var(--muted);">${packed} of ${total} items packed</div>
+          <div style="font-size:12px;font-weight:700;color:var(--primary);margin:4px 0 11px;">Essentials: ${essPacked}/${essTotal}</div>
+          <button id="homePackBtn" class="btn btn-primary" type="button" style="padding:8px 14px;font-size:12.5px;">Open Checklist</button>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <button id="qSos" class="quick-btn" type="button">
+          <span class="quick-ico" style="background:var(--crimson-soft);color:var(--crimson);">🚨</span>
+          <span>SOS</span>
+        </button>
+        <button id="qGuides" class="quick-btn" type="button">
+          <span class="quick-ico" style="background:var(--primary-soft);color:var(--primary);">📘</span>
+          <span>Guides</span>
+        </button>
+        <button id="qQuiz" class="quick-btn" type="button">
+          <span class="quick-ico" style="background:var(--emerald-soft);color:var(--emerald);">🎯</span>
+          <span>Quiz</span>
+        </button>
+        <button id="qIce" class="quick-btn" type="button">
+          <span class="quick-ico" style="background:var(--amber-soft);color:var(--amber);">⭐</span>
+          <span>ICE (${iceCount})</span>
+        </button>
+      </div>
+
+      <div class="section-header">
+        <h3>Disaster Procedures</h3>
+        <button id="seeAllGuides" class="btn btn-link" type="button">See all</button>
+      </div>
+      <div class="scroller">
+        ${GUIDES.map((g) => `
+          <button class="guide-tile" data-open-guide="${g.id}" type="button">
+            <div class="ico">${g.icon}</div>
+            <strong>${g.shortTitle}</strong>
+            <small>${g.hint}</small>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="section-header"><h3>Preparedness Reminders</h3></div>
+      <div class="card" style="padding:4px 14px;">
+        <div style="padding:11px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong style="font-size:13px;">Primary meeting point</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(state.meetingPrimary)}</div>
+          </div>
+          <button id="editMpHome" class="btn btn-link" type="button" style="font-size:12px;">Edit</button>
+        </div>
+        <div style="padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;">
+          <strong>Rotate drinking water every 6 months</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Label every sealed bottle with its packed date.</div>
+        </div>
+        <div style="padding:11px 0;font-size:13px;">
+          <strong>Readiness quiz ${state.bestQuizScore !== null ? `(Best: ${state.bestQuizScore}/${QUIZ.length})` : ""}</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Test your household's emergency response reflexes.</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("profileBtn").onclick = openProfileSheet;
+    document.getElementById("homePackBtn").onclick = () => switchTab("bag");
+    document.getElementById("qSos").onclick = openSosSheet;
+    document.getElementById("qGuides").onclick = () => switchTab("guides");
+    document.getElementById("qIce").onclick = () => switchTab("contacts");
+    document.getElementById("seeAllGuides").onclick = () => switchTab("guides");
+    document.getElementById("editMpHome").onclick = openMeetingPointsSheet;
+    document.getElementById("qQuiz").onclick = () => {
+      activeTab = "guides";
+      showQuiz = true;
+      selectedGuideId = null;
+      quizIndex = 0;
+      quizScore = 0;
+      quizPicked = null;
+      render();
+    };
+    appView.querySelectorAll("[data-open-guide]").forEach((btn) => {
+      btn.onclick = () => {
+        activeTab = "guides";
+        showQuiz = false;
+        selectedGuideId = btn.dataset.openGuide;
+        guidePhase = "before";
+        render();
+      };
+    });
+  }
+
+  function renderBag() {
+    const { total, packed, pct } = getReadiness();
+    const list = state.checklist.filter((item) => {
+      if (bagCategory !== "all" && item.category !== bagCategory) return false;
+      if (bagStatus === "missing" && item.packed) return false;
+      if (bagStatus === "packed" && !item.packed) return false;
+      if (bagQuery) {
+        const q = bagQuery.toLowerCase();
+        return item.title.toLowerCase().includes(q) || (item.note || "").toLowerCase().includes(q);
+      }
+      return true;
+    });
+
+    appView.innerHTML = `
+      <div class="top-bar">
+        <h2>Emergency Bag</h2>
+        <button id="addBagItemBtn" class="btn btn-primary" type="button" style="padding:8px 12px;font-size:12.5px;">+ Add Item</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;">
+          <span>${packed} / ${total} packed</span>
+          <span style="color:${pct >= 80 ? "var(--emerald)" : "var(--primary)"};">${pct}% ready</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill ${pct >= 80 ? "ready" : ""}" style="width:${pct}%;"></div></div>
+      </div>
+
+      <input id="bagSearchInput" class="field" placeholder="Search water, bandages, documents..." value="${escapeHtml(bagQuery)}" />
+
+      <div class="chip-bar">
+        <button class="chip ${bagStatus === "all" ? "active" : ""}" data-status="all" type="button">All</button>
+        <button class="chip ${bagStatus === "missing" ? "active" : ""}" data-status="missing" type="button">Missing</button>
+        <button class="chip ${bagStatus === "packed" ? "active" : ""}" data-status="packed" type="button">Packed</button>
+      </div>
+
+      <div class="chip-bar">
+        <button class="chip ${bagCategory === "all" ? "active" : ""}" data-cat="all" type="button">All Categories</button>
+        ${CATEGORIES.map((c) => `<button class="chip ${bagCategory === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.label}</button>`).join("")}
+      </div>
+
+      ${list.length === 0 ? `<p style="text-align:center;color:var(--muted);padding:26px 0;">No matching items found.</p>` :
+        list.map((item) => `
+          <div class="list-card">
+            <input type="checkbox" data-check="${item.id}" ${item.packed ? "checked" : ""} />
+            <div style="flex:1;">
+              <div class="item-name ${item.packed ? "done" : ""}">${escapeHtml(item.title)}</div>
+              <div class="meta-line">
+                <span class="tag ${item.priority}">${item.priority}</span>
+                <span>Qty: ${escapeHtml(item.qty)}</span>
+                ${item.note ? `<span>• ${escapeHtml(item.note)}</span>` : ""}
+              </div>
+            </div>
+            ${item.custom ? `<button class="icon-action" data-del-item="${item.id}" type="button" title="Delete custom item">✕</button>` : ""}
+          </div>
+        `).join("")}
+    `;
+
+    document.getElementById("addBagItemBtn").onclick = openAddItemSheet;
+    document.getElementById("bagSearchInput").oninput = (e) => {
+      bagQuery = e.target.value;
+      renderBag();
+      const input = document.getElementById("bagSearchInput");
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    };
+    appView.querySelectorAll("[data-status]").forEach((b) => {
+      b.onclick = () => { bagStatus = b.dataset.status; renderBag(); };
+    });
+    appView.querySelectorAll("[data-cat]").forEach((b) => {
+      b.onclick = () => { bagCategory = b.dataset.cat; renderBag(); };
+    });
+    appView.querySelectorAll("[data-check]").forEach((cb) => {
+      cb.onchange = () => {
+        const found = state.checklist.find((i) => i.id === cb.dataset.check);
+        if (found) { found.packed = !found.packed; saveState(); renderBag(); }
+      };
+    });
+    appView.querySelectorAll("[data-del-item]").forEach((btn) => {
+      btn.onclick = () => {
+        state.checklist = state.checklist.filter((i) => i.id !== btn.dataset.delItem);
+        saveState();
+        renderBag();
+      };
+    });
+  }
+
+  function renderQuizView() {
+    if (quizIndex >= QUIZ.length) {
+      if (state.bestQuizScore === null || quizScore > state.bestQuizScore) {
+        state.bestQuizScore = quizScore;
+        saveState();
+      }
+      appView.innerHTML = `
+        <div class="top-bar">
+          <button id="exitQuizBtn" class="btn btn-outline" type="button" style="padding:6px 10px;font-size:12px;">← Guides</button>
+          <h2 style="font-size:19px;">Quiz Complete</h2>
+        </div>
+        <div class="card" style="text-align:center;padding:28px 18px;">
+          <div style="font-size:44px;margin-bottom:8px;">${quizScore >= 5 ? "🏆" : "🛡️"}</div>
+          <h2 style="margin:0 0 6px;">${quizScore} / ${QUIZ.length}</h2>
+          <p style="margin:0 0 18px;color:var(--muted);font-size:13.5px;">
+            ${quizScore >= 5 ? "Excellent! You know key emergency procedures." : "Good practice. Review the disaster guides to boost your readiness."}
+          </p>
+          <button id="retryQuizBtn" class="btn btn-primary btn-full" type="button">Try Again</button>
+        </div>
+      `;
+      document.getElementById("exitQuizBtn").onclick = () => { showQuiz = false; renderGuides(); };
+      document.getElementById("retryQuizBtn").onclick = () => { quizIndex = 0; quizScore = 0; quizPicked = null; renderQuizView(); };
+      return;
+    }
+
+    const item = QUIZ[quizIndex];
+    appView.innerHTML = `
+      <div class="top-bar">
+        <button id="exitQuizBtn" class="btn btn-outline" type="button" style="padding:6px 10px;font-size:12px;">← Back</button>
+        <h2 style="font-size:18px;">Safety Drill Quiz</h2>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:800;color:var(--primary);margin-bottom:6px;">QUESTION ${quizIndex + 1} OF ${QUIZ.length}</div>
+        <div style="font-size:15px;font-weight:800;line-height:1.4;">${item.q}</div>
+      </div>
+      ${item.options.map((opt, idx) => {
+        let cls = "quiz-option";
+        if (quizPicked !== null) {
+          if (idx === item.answer) cls += " correct";
+          else if (idx === quizPicked) cls += " wrong";
+        }
+        return `<button class="${cls}" data-opt="${idx}" type="button" ${quizPicked !== null ? "disabled" : ""}>${opt}</button>`;
+      }).join("")}
+      ${quizPicked !== null ? `
+        <div class="card" style="background:var(--surface-alt);margin-top:8px;">
+          <strong style="font-size:13px;">${quizPicked === item.answer ? "✅ Correct!" : "ℹ️ Safety Tip"}</strong>
+          <p style="margin:5px 0 12px;font-size:12.5px;line-height:1.45;color:var(--muted);">${item.explain}</p>
+          <button id="nextQuizBtn" class="btn btn-primary btn-full" type="button">
+            ${quizIndex + 1 < QUIZ.length ? "Next Question" : "See Score"}
+          </button>
+        </div>
+      ` : ""}
+    `;
+    document.getElementById("exitQuizBtn").onclick = () => { showQuiz = false; renderGuides(); };
+    appView.querySelectorAll("[data-opt]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.opt);
+        quizPicked = idx;
+        if (idx === item.answer) quizScore++;
+        renderQuizView();
+      };
+    });
+    const nextBtn = document.getElementById("nextQuizBtn");
+    if (nextBtn) nextBtn.onclick = () => { quizIndex++; quizPicked = null; renderQuizView(); };
+  }
+
+  function renderGuides() {
+    if (showQuiz) {
+      renderQuizView();
+      return;
+    }
+
+    if (selectedGuideId) {
+      const g = GUIDES.find((x) => x.id === selectedGuideId);
+      const steps = g[guidePhase];
+      appView.innerHTML = `
+        <div class="top-bar">
+          <button id="backGuideBtn" class="btn btn-outline" type="button" style="padding:6px 10px;font-size:12px;">← Back</button>
+          <h2 style="font-size:18px;flex:1;">${g.shortTitle}</h2>
+        </div>
+
+        <div class="card" style="background:var(--primary-soft);border-color:rgba(15,107,110,0.28);">
+          <div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;">${g.hint}</div>
+          <div style="font-size:13px;line-height:1.45;margin-top:4px;">${g.icon} ${g.summary}</div>
+        </div>
+
+        <div class="segmented">
+          <button class="seg-btn ${guidePhase === "before" ? "active" : ""}" data-phase="before" type="button">Before</button>
+          <button class="seg-btn ${guidePhase === "during" ? "active" : ""}" data-phase="during" type="button">During</button>
+          <button class="seg-btn ${guidePhase === "after" ? "active" : ""}" data-phase="after" type="button">After</button>
+        </div>
+
+        ${guidePhase === "before" ? `
+          <div class="card">
+            <strong style="font-size:13px;">Warning Signs</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--muted);">
+              ${g.warningSigns.map((w) => `<li>${w}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+
+        <div style="font-size:13px;font-weight:800;margin:8px 0;">Action Steps (tap to mark practiced)</div>
+        ${steps.map((s, idx) => {
+          const key = `${g.id}:${guidePhase}:${idx}`;
+          const done = !!state.drillSteps[key];
+          return `
+            <div class="list-card">
+              <input type="checkbox" data-drill="${key}" ${done ? "checked" : ""} />
+              <div class="item-name ${done ? "done" : ""}" style="font-weight:600;line-height:1.4;">${s}</div>
+            </div>
+          `;
+        }).join("")}
+
+        ${guidePhase === "during" ? `
+          <div class="two-col" style="margin-top:10px;">
+            <div class="dodont-box do">
+              <strong>✅ Do's</strong>
+              <ul>${g.dos.map((d) => `<li>${d}</li>`).join("")}</ul>
+            </div>
+            <div class="dodont-box dont">
+              <strong>⛔ Don'ts</strong>
+              <ul>${g.donts.map((d) => `<li>${d}</li>`).join("")}</ul>
+            </div>
+          </div>
+        ` : ""}
+
+        ${guidePhase === "before" ? `
+          <div class="section-header"><h3>Key Go-Bag Items</h3></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${g.items.map((it) => `<span class="chip active">🎒 ${it}</span>`).join("")}
+          </div>
+        ` : ""}
+      `;
+
+      document.getElementById("backGuideBtn").onclick = () => { selectedGuideId = null; renderGuides(); };
+      appView.querySelectorAll("[data-phase]").forEach((btn) => {
+        btn.onclick = () => { guidePhase = btn.dataset.phase; renderGuides(); };
+      });
+      appView.querySelectorAll("[data-drill]").forEach((cb) => {
+        cb.onchange = () => { state.drillSteps[cb.dataset.drill] = cb.checked; saveState(); renderGuides(); };
+      });
+      return;
+    }
+
+    const filtered = GUIDES.filter((g) => {
+      if (!guideQuery) return true;
+      const q = guideQuery.toLowerCase();
+      return g.title.toLowerCase().includes(q) || g.summary.toLowerCase().includes(q);
+    });
+
+    appView.innerHTML = `
+      <div class="top-bar">
+        <h2>Disaster Guides</h2>
+        <button id="openQuizBtn" class="btn btn-primary" type="button" style="padding:7px 12px;font-size:12px;">🎯 Quiz</button>
+      </div>
+      <input id="guideSearchIn" class="field" placeholder="Search earthquake, flood, fire..." value="${escapeHtml(guideQuery)}" />
+      ${filtered.map((g) => `
+        <div class="card" data-open-guide="${g.id}" style="cursor:pointer;display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:48px;height:48px;border-radius:14px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;">${g.icon}</div>
+          <div>
+            <strong style="font-size:15.5px;display:block;">${g.title}</strong>
+            <small style="font-size:10.5px;font-weight:800;color:var(--primary);text-transform:uppercase;">${g.hint}</small>
+            <p style="margin:4px 0 0;font-size:12.5px;line-height:1.42;color:var(--muted);">${g.summary}</p>
+          </div>
+        </div>
+      `).join("")}
+    `;
+
+    document.getElementById("openQuizBtn").onclick = () => {
+      showQuiz = true;
+      quizIndex = 0;
+      quizScore = 0;
+      quizPicked = null;
+      renderGuides();
+    };
+    document.getElementById("guideSearchIn").oninput = (e) => {
+      guideQuery = e.target.value;
+      renderGuides();
+      const input = document.getElementById("guideSearchIn");
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    };
+    appView.querySelectorAll("[data-open-guide]").forEach((card) => {
+      card.onclick = () => {
+        selectedGuideId = card.dataset.openGuide;
+        guidePhase = "before";
+        renderGuides();
+      };
+    });
+  }
+
+  function renderContacts() {
+    const services = state.contacts.filter((c) => c.service);
+    const personal = state.contacts.filter((c) => !c.service);
+
+    appView.innerHTML = `
+      <div class="top-bar">
+        <h2>Contacts</h2>
+        <div style="display:flex;gap:6px;">
+          <button id="contactsSosBtn" class="btn btn-outline" type="button" style="padding:7px 10px;color:var(--crimson);font-size:12px;">SOS</button>
+          <button id="addContactBtn" class="btn btn-primary" type="button" style="padding:7px 12px;font-size:12px;">+ Add</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <strong style="font-size:13.5px;">📍 Household Meeting Points</strong>
+          <button id="editMpBtn" class="btn btn-link" type="button" style="font-size:12px;">Edit</button>
+        </div>
+        <div style="font-size:12.5px;"><strong>Primary:</strong> ${escapeHtml(state.meetingPrimary)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;"><strong>Backup:</strong> ${escapeHtml(state.meetingBackup)}</div>
+      </div>
+
+      <div class="section-header"><h3>Official Hotlines</h3></div>
+      <div class="two-col" style="margin-bottom:14px;">
+        ${services.map((s) => `
+          <a class="hotline-tile" href="tel:${s.phone}">
+            <div class="hotline-num"><span>${s.phone}</span><span>📞</span></div>
+            <div class="hotline-label">${escapeHtml(s.name)}</div>
+          </a>
+        `).join("")}
+      </div>
+
+      <div class="section-header"><h3>Personal & ICE Contacts</h3></div>
+      ${personal.map((c) => `
+        <div class="card" style="display:flex;align-items:center;gap:11px;padding:12px 13px;">
+          <div class="avatar-btn" style="background:${c.ice ? "var(--amber-soft)" : "var(--primary-soft)"};color:${c.ice ? "var(--amber)" : "var(--primary)"};">${c.ice ? "★" : "👤"}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong style="font-size:13.5px;">${escapeHtml(c.name)}</strong>
+              ${c.ice ? `<span class="tag recommended">ICE</span>` : ""}
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(c.role)}</div>
+            <div style="font-size:12px;font-weight:700;">${escapeHtml(c.phone)}</div>
+          </div>
+          <a class="icon-action" href="tel:${c.phone.replace(/\s+/g, "")}" title="Call" style="text-decoration:none;">📞</a>
+          <button class="icon-action" data-edit-contact="${c.id}" type="button" title="Edit">✎</button>
+          <button class="icon-action" data-del-contact="${c.id}" type="button" title="Delete">✕</button>
+        </div>
+      `).join("")}
+    `;
+
+    document.getElementById("contactsSosBtn").onclick = openSosSheet;
+    document.getElementById("addContactBtn").onclick = () => openContactSheet(null);
+    document.getElementById("editMpBtn").onclick = openMeetingPointsSheet;
+    appView.querySelectorAll("[data-edit-contact]").forEach((btn) => {
+      btn.onclick = () => {
+        const c = state.contacts.find((x) => x.id === btn.dataset.editContact);
+        if (c) openContactSheet(c);
+      };
+    });
+    appView.querySelectorAll("[data-del-contact]").forEach((btn) => {
+      btn.onclick = () => {
+        state.contacts = state.contacts.filter((x) => x.id !== btn.dataset.delContact);
+        saveState();
+        renderContacts();
+      };
+    });
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    if (tab !== "guides") {
+      selectedGuideId = null;
+      showQuiz = false;
+    }
+    render();
+  }
+
+  function render() {
+    applyTheme();
+    if (!state.profile) {
+      renderLogin();
+      return;
+    }
+    bottomNav.classList.remove("hidden");
+    bottomNav.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === activeTab);
+    });
+    if (activeTab === "home") renderHome();
+    if (activeTab === "bag") renderBag();
+    if (activeTab === "guides") renderGuides();
+    if (activeTab === "contacts") renderContacts();
+  }
+
+  // Event wiring
+  bottomNav.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.onclick = () => switchTab(btn.dataset.tab);
+  });
+  sheetBackdrop.onclick = (e) => {
+    if (e.target === sheetBackdrop) closeSheet();
+  };
+  document.getElementById("stopStrobeBtn").onclick = () => {
+    strobeOverlay.classList.add("hidden");
+  };
+  document.getElementById("sideThemeBtn").onclick = () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    saveState();
+    render();
+  };
+  document.getElementById("sideAlertBtn").onclick = () => {
+    state.drillAlert = !state.drillAlert;
+    saveState();
+    toast(state.drillAlert ? "Practice alert enabled" : "Practice alert cleared");
+    render();
+  };
+  document.getElementById("sideSosBtn").onclick = openSosSheet;
+
+  window.addEventListener("online", updateClock);
+  window.addEventListener("offline", updateClock);
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  render();
+})();
