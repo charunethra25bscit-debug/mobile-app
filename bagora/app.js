@@ -873,48 +873,67 @@
           <h2>Bagora</h2>
           <div class="top-sub">Hello, ${escapeHtml(state.profile.name)}</div>
         </div>
-        <button id="profileBtn" class="avatar-btn" type="button" title="Profile & Settings">${getInitials(state.profile.name)}</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="homeSosBtn" class="btn btn-danger" type="button" style="padding:7px 12px;font-size:12px;">SOS</button>
+          <button id="profileBtn" class="avatar-btn" type="button" title="Profile & Settings">${getInitials(state.profile.name)}</button>
+        </div>
       </div>
 
       <div class="status-banner ${state.drillAlert ? "alert" : "clear"}">
         <div>${state.drillAlert ? "⚠️" : "🛡️"}</div>
         <div>
           <strong>${state.drillAlert ? "Drill Advisory: Heavy Rain Watch" : "Community Status: All Clear"}</strong>
-          <span>${state.drillAlert ? "Practice alert active. Review Flood safety steps & water supply." : `Offline readiness active for ${state.profile.householdSize} household members.`}</span>
+          <span>${state.drillAlert ? "Practice alert active. Review Flood awareness & check your go-bag." : `Offline readiness active for ${state.profile.householdSize} household members.`}</span>
         </div>
       </div>
 
       <div class="card readiness-row">
         ${ringMarkup(pct)}
         <div style="flex:1;">
-          <strong style="font-size:17px;display:block;margin-bottom:3px;">Emergency Go-Bag</strong>
+          <strong style="font-size:17px;display:block;margin-bottom:3px;">Emergency Bag</strong>
           <div style="font-size:13px;color:var(--muted);">${packed} of ${total} items packed</div>
           <div style="font-size:12px;font-weight:700;color:var(--primary);margin:4px 0 11px;">Essentials: ${essPacked}/${essTotal}</div>
           <button id="homePackBtn" class="btn btn-primary" type="button" style="padding:8px 14px;font-size:12.5px;">Open Checklist</button>
         </div>
       </div>
 
-      <div class="quick-row">
-        <button id="qSos" class="quick-btn" type="button">
-          <span class="quick-ico" style="background:var(--crimson-soft);color:var(--crimson);">🚨</span>
-          <span>SOS</span>
+      <div class="section-header"><h3>Quick Access</h3></div>
+      <div class="dash-grid">
+        <button id="dashBagCard" class="dash-card featured" type="button">
+          <span class="dash-ico">🎒</span>
+          <div>
+            <strong>Emergency Bag</strong>
+            <small>${pct}% ready • ${total - packed} items left</small>
+          </div>
         </button>
-        <button id="qGuides" class="quick-btn" type="button">
-          <span class="quick-ico" style="background:var(--primary-soft);color:var(--primary);">📘</span>
-          <span>Guides</span>
+
+        <button id="dashAwarenessCard" class="dash-card" type="button">
+          <span class="dash-ico">🌍</span>
+          <div>
+            <strong>Disaster Awareness</strong>
+            <small>${GUIDES.length} offline hazard guides</small>
+          </div>
         </button>
-        <button id="qQuiz" class="quick-btn" type="button">
-          <span class="quick-ico" style="background:var(--emerald-soft);color:var(--emerald);">🎯</span>
-          <span>Quiz</span>
+
+        <button id="dashTipsCard" class="dash-card" type="button">
+          <span class="dash-ico">🛡️</span>
+          <div>
+            <strong>Safety Tips</strong>
+            <small>Drills & ${state.bestQuizScore !== null ? `best quiz ${state.bestQuizScore}/${QUIZ.length}` : "readiness quiz"}</small>
+          </div>
         </button>
-        <button id="qIce" class="quick-btn" type="button">
-          <span class="quick-ico" style="background:var(--amber-soft);color:var(--amber);">⭐</span>
-          <span>ICE (${iceCount})</span>
+
+        <button id="dashContactsCard" class="dash-card" type="button">
+          <span class="dash-ico">☎</span>
+          <div>
+            <strong>Emergency Contacts</strong>
+            <small>${iceCount} ICE contacts • Hotline 112</small>
+          </div>
         </button>
       </div>
 
       <div class="section-header">
-        <h3>Disaster Procedures</h3>
+        <h3>Disaster Awareness</h3>
         <button id="seeAllGuides" class="btn btn-link" type="button">See all</button>
       </div>
       <div class="scroller">
@@ -927,34 +946,53 @@
         `).join("")}
       </div>
 
-      <div class="section-header"><h3>Preparedness Reminders</h3></div>
-      <div class="card" style="padding:4px 14px;">
-        <div style="padding:11px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <strong style="font-size:13px;">Primary meeting point</strong>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(state.meetingPrimary)}</div>
+      <div class="section-header">
+        <h3>Essential Safety Tips</h3>
+        <button id="openQuizFromHome" class="btn btn-link" type="button">Take Quiz</button>
+      </div>
+      <div class="card" style="padding:12px;">
+        <div class="tip-list">
+          <div class="tip-item">
+            <span class="tip-num">1</span>
+            <span><strong>Earthquake:</strong> Drop, Cover, and Hold On — never run outside while shaking.</span>
           </div>
-          <button id="editMpHome" class="btn btn-link" type="button" style="font-size:12px;">Edit</button>
+          <div class="tip-item">
+            <span class="tip-num">2</span>
+            <span><strong>Flood:</strong> Turn around, don't drown — avoid any moving water deeper than 15 cm.</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">3</span>
+            <span><strong>Signal:</strong> Blow your whistle in 3 short blasts to alert nearby rescuers.</span>
+          </div>
         </div>
-        <div style="padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;">
-          <strong>Rotate drinking water every 6 months</strong>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Label every sealed bottle with its packed date.</div>
+      </div>
+
+      <div class="section-header">
+        <h3>Emergency Contacts</h3>
+        <button id="openContactsFromHome" class="btn btn-link" type="button">Manage</button>
+      </div>
+      <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <strong style="font-size:13.5px;display:block;">Primary Meeting Point</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(state.meetingPrimary)}</div>
         </div>
-        <div style="padding:11px 0;font-size:13px;">
-          <strong>Readiness quiz ${state.bestQuizScore !== null ? `(Best: ${state.bestQuizScore}/${QUIZ.length})` : ""}</strong>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Test your household's emergency response reflexes.</div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button id="editMpHome" class="btn btn-outline" type="button" style="padding:7px 10px;font-size:12px;">Edit</button>
+          <a href="tel:112" class="btn btn-primary" style="padding:7px 12px;font-size:12px;text-decoration:none;">Call 112</a>
         </div>
       </div>
     `;
 
     document.getElementById("profileBtn").onclick = openProfileSheet;
+    document.getElementById("homeSosBtn").onclick = openSosSheet;
     document.getElementById("homePackBtn").onclick = () => switchTab("bag");
-    document.getElementById("qSos").onclick = openSosSheet;
-    document.getElementById("qGuides").onclick = () => switchTab("guides");
-    document.getElementById("qIce").onclick = () => switchTab("contacts");
+    document.getElementById("dashBagCard").onclick = () => switchTab("bag");
+    document.getElementById("dashAwarenessCard").onclick = () => switchTab("guides");
+    document.getElementById("dashContactsCard").onclick = () => switchTab("contacts");
+    document.getElementById("openContactsFromHome").onclick = () => switchTab("contacts");
     document.getElementById("seeAllGuides").onclick = () => switchTab("guides");
     document.getElementById("editMpHome").onclick = openMeetingPointsSheet;
-    document.getElementById("qQuiz").onclick = () => {
+    const goQuiz = () => {
       activeTab = "guides";
       showQuiz = true;
       selectedGuideId = null;
@@ -963,6 +1001,8 @@
       quizPicked = null;
       render();
     };
+    document.getElementById("dashTipsCard").onclick = goQuiz;
+    document.getElementById("openQuizFromHome").onclick = goQuiz;
     appView.querySelectorAll("[data-open-guide]").forEach((btn) => {
       btn.onclick = () => {
         activeTab = "guides";
