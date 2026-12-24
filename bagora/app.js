@@ -662,51 +662,102 @@
   function renderLogin() {
     bottomNav.classList.add("hidden");
     appView.innerHTML = `
-      <div style="padding:10px 4px 20px;">
-        <div class="hero-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>
+      <div style="padding:4px 4px 20px;">
+        <div class="top-bar" style="margin-bottom:8px;">
+          <button id="backToWelcome" class="btn btn-outline" type="button" style="padding:6px 10px;font-size:12px;">← Back</button>
+          <span style="font-size:11.5px;font-weight:700;color:var(--muted);">STEP 1 OF 1</span>
         </div>
-        <h1 style="margin:0;font-size:34px;letter-spacing:-1px;">Bagora</h1>
-        <p style="margin:4px 0 8px;color:var(--primary);font-weight:700;font-size:15.5px;">Prepare today. Stay safe together.</p>
-        <p style="margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.55;">
-          Build your emergency go-bag, understand disasters, follow step-by-step safety procedures, and keep critical contacts ready offline.
+
+        <div class="hero-badge" style="margin:12px 0 14px;width:52px;height:52px;border-radius:15px;" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+
+        <h1 style="margin:0;font-size:28px;letter-spacing:-0.8px;">Create Account</h1>
+        <p style="margin:4px 0 18px;color:var(--muted);font-size:13.5px;line-height:1.5;">
+          Register to save your household go-bag checklist, safety drills, and emergency contacts on this device.
         </p>
-        <div class="status-banner clear" style="margin-bottom:20px;">
-          <div>✅</div>
-          <div>
-            <strong>100% Offline-First</strong>
-            <span>Checklists, guides, and ICE contacts stay saved on this device.</span>
+
+        <form id="registerForm" novalidate>
+          <label class="field-label" for="regName">Full Name</label>
+          <input id="regName" class="field" type="text" placeholder="Enter your full name" autocomplete="name" required />
+
+          <label class="field-label" for="regEmail">Email Address</label>
+          <input id="regEmail" class="field" type="email" placeholder="you@example.com" autocomplete="email" required />
+
+          <label class="field-label" for="regPassword">Password</label>
+          <div class="password-wrap">
+            <input id="regPassword" class="field" type="password" placeholder="At least 6 characters" autocomplete="new-password" required />
+            <button id="togglePwBtn" class="pw-toggle" type="button">Show</button>
           </div>
-        </div>
-        <input id="loginName" class="field" placeholder="Full Name (e.g. Charunethra S.)" />
-        <input id="loginEmail" class="field" type="email" placeholder="Email (optional)" />
-        <div style="font-size:12px;font-weight:700;color:var(--muted);margin:4px 0 6px;">Household size</div>
-        <div class="stepper">
-          <strong>${loginHousehold} ${loginHousehold === 1 ? "person" : "people"}</strong>
-          <div style="display:flex;gap:8px;">
-            <button id="hhDec" class="btn btn-outline" type="button" style="padding:5px 12px;">−</button>
-            <button id="hhInc" class="btn btn-outline" type="button" style="padding:5px 12px;">+</button>
+
+          <div id="regError" class="field-error hidden" role="alert"></div>
+
+          <div class="field-label" style="margin-top:4px;">Household Size</div>
+          <div class="stepper">
+            <strong>${loginHousehold} ${loginHousehold === 1 ? "person" : "people"}</strong>
+            <div style="display:flex;gap:8px;">
+              <button id="hhDec" class="btn btn-outline" type="button" style="padding:5px 12px;">−</button>
+              <button id="hhInc" class="btn btn-outline" type="button" style="padding:5px 12px;">+</button>
+            </div>
           </div>
-        </div>
-        <button id="loginGo" class="btn btn-primary btn-full" type="button">Start Preparing</button>
+
+          <button id="loginGo" class="btn btn-primary btn-full welcome-cta" type="submit">Create Account</button>
+        </form>
+
         <button id="loginGuest" class="btn btn-link btn-full" type="button" style="margin-top:8px;">Continue as Guest</button>
       </div>
     `;
-    document.getElementById("hhDec").onclick = () => { if (loginHousehold > 1) { loginHousehold--; renderLogin(); } };
-    document.getElementById("hhInc").onclick = () => { if (loginHousehold < 12) { loginHousehold++; renderLogin(); } };
-    document.getElementById("loginGo").onclick = () => {
-      const name = document.getElementById("loginName").value.trim();
-      if (!name) return toast("Please enter your name");
-      state.profile = {
-        name,
-        email: document.getElementById("loginEmail").value.trim(),
-        householdSize: loginHousehold,
-      };
+
+    const pwInput = document.getElementById("regPassword");
+    const toggleBtn = document.getElementById("togglePwBtn");
+    const errBox = document.getElementById("regError");
+
+    function showError(msg) {
+      errBox.textContent = msg;
+      errBox.classList.remove("hidden");
+    }
+
+    document.getElementById("backToWelcome").onclick = () => {
+      state.showWelcome = true;
       saveState();
       render();
     };
+    toggleBtn.onclick = () => {
+      const hidden = pwInput.type === "password";
+      pwInput.type = hidden ? "text" : "password";
+      toggleBtn.textContent = hidden ? "Hide" : "Show";
+    };
+    document.getElementById("hhDec").onclick = () => { if (loginHousehold > 1) { loginHousehold--; renderLogin(); } };
+    document.getElementById("hhInc").onclick = () => { if (loginHousehold < 12) { loginHousehold++; renderLogin(); } };
+
+    document.getElementById("registerForm").onsubmit = (e) => {
+      e.preventDefault();
+      errBox.classList.add("hidden");
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = pwInput.value;
+
+      if (!name) return showError("Please enter your full name.");
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showError("Please enter a valid email address.");
+      }
+      if (password.length < 6) {
+        return showError("Password must be at least 6 characters.");
+      }
+
+      state.profile = {
+        name,
+        email,
+        householdSize: loginHousehold,
+        registered: true,
+      };
+      saveState();
+      toast("Account created successfully");
+      render();
+    };
+
     document.getElementById("loginGuest").onclick = () => {
-      state.profile = { name: "Guest User", email: "", householdSize: loginHousehold };
+      state.profile = { name: "Guest User", email: "", householdSize: loginHousehold, registered: false };
       saveState();
       render();
     };
