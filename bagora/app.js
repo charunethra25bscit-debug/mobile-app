@@ -9,6 +9,65 @@
     { id: "documents", label: "Essential Documents", icon: "📄" },
   ];
 
+  const RESPONSE_GUIDE = {
+    id: "response",
+    icon: "📋",
+    shortTitle: "Response Plan",
+    title: "Before, During & After Response Guidelines",
+    hint: "Universal 3-phase disaster framework",
+    summary:
+      "A universal community & household response plan covering what to do before a disaster strikes, during the active emergency, and after the immediate danger passes.",
+    overview:
+      "Every emergency—whether flood, earthquake, cyclone, landslide, or fire—follows three critical phases. Preparing ahead, acting decisively during the event, and recovering safely afterward protects your household and neighbors.",
+    warningSigns: [
+      "Official weather, seismic, or civil-defense alerts on radio or mobile",
+      "Sudden environmental changes: rising water, ground shaking, smoke, or slope cracks",
+      "Power or cellular network disruptions during severe weather",
+    ],
+    safetyFacts: [
+      { metric: "BEFORE", detail: "Pack your 72-hour go-bag, secure your home, and set two meeting points" },
+      { metric: "DURING", detail: "Protect life first—evacuate or take cover; never delay for belongings" },
+      { metric: "AFTER", detail: "Wait for official all-clear, avoid hazards, check neighbors, and restock" },
+    ],
+    before: [
+      "Identify the top hazards in your area (floods, earthquakes, cyclones, landslides, or fires).",
+      "Pack and maintain a 72-hour Bagora go-bag (food, water, medicine, flashlight, essential documents).",
+      "Set a Primary and Backup family meeting point, plus an out-of-area ICE contact.",
+      "Learn how to shut off main electricity, gas, and water valves, and test smoke alarms monthly.",
+      "Practice emergency drills twice a year and coordinate support for elderly or mobility-impaired neighbors.",
+    ],
+    during: [
+      "Stay calm, follow official alerts, and take immediate protective action for the active hazard.",
+      "Grab your Bagora go-bag only if it is within reach and does not delay your escape.",
+      "Never walk or drive through floodwater, never use elevators during fires/quakes, and stay clear of glass.",
+      "Use SMS text messages instead of voice calls to keep emergency lines clear, or use the SOS Beacon.",
+      "If trapped, conserve energy and signal rescuers with 3 short whistle blasts or tapping on pipes.",
+    ],
+    after: [
+      "Wait for the official all-clear before returning home or entering damaged areas.",
+      "Check yourself and household members for injuries and administer basic first aid.",
+      "Inspect for gas leaks, downed power lines, broken glass, and structural cracks before staying indoors.",
+      "Boil or purify drinking water until municipal safety is confirmed, and discard contaminated food.",
+      "Account for everyone at your family meeting point, assist neighbors, document damage, and restock your go-bag.",
+    ],
+    dos: [
+      "Keep calm and follow official advisories",
+      "Account for every family member & neighbor",
+      "Use SMS and whistle signals to conserve battery",
+    ],
+    donts: [
+      "Do not spread unverified rumors",
+      "Do not re-enter unsafe structures early",
+      "Do not touch downed wires or floodwater",
+    ],
+    items: [
+      "Sealed drinking water & ready meals",
+      "First aid kit & prescription meds",
+      "Waterproof LED flashlight & whistle",
+      "Government IDs & emergency cash",
+    ],
+  };
+
   const GUIDES = [
     {
       id: "earthquake",
@@ -1466,7 +1525,9 @@
     }
 
     if (selectedGuideId) {
-      const g = GUIDES.find((x) => x.id === selectedGuideId);
+      const g = selectedGuideId === "response"
+        ? RESPONSE_GUIDE
+        : GUIDES.find((x) => x.id === selectedGuideId);
       const steps = g[guidePhase];
       appView.innerHTML = `
         <div class="top-bar">
@@ -1569,7 +1630,17 @@
         <h2>Disaster Guides</h2>
         <button id="openQuizBtn" class="btn btn-primary" type="button" style="padding:7px 12px;font-size:12px;">🎯 Quiz</button>
       </div>
-      <input id="guideSearchIn" class="field" placeholder="Search earthquake, flood, fire..." value="${escapeHtml(guideQuery)}" />
+
+      <div class="prep-hero" data-open-guide="response" style="cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-size:10.5px;font-weight:800;letter-spacing:0.8px;color:#cfd6e0;">UNIVERSAL FRAMEWORK</span>
+          <span style="font-size:12px;font-weight:700;">Open →</span>
+        </div>
+        <h3>Before, During & After Response Guidelines</h3>
+        <p>Step-by-step preparedness, emergency survival actions, and safe recovery procedures for any disaster.</p>
+      </div>
+
+      <input id="guideSearchIn" class="field" placeholder="Search earthquake, flood, cyclone, landslide, fire..." value="${escapeHtml(guideQuery)}" />
       ${filtered.map((g) => `
         <div class="card" data-open-guide="${g.id}" style="cursor:pointer;display:flex;gap:12px;align-items:flex-start;">
           <div style="width:48px;height:48px;border-radius:14px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;">${g.icon}</div>
