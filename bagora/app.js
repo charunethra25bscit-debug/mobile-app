@@ -2,12 +2,11 @@
   const STORAGE_KEY = "bagora_webapp_v1";
 
   const CATEGORIES = [
-    { id: "waterFood", label: "Water & Food" },
-    { id: "firstAid", label: "First Aid" },
-    { id: "documents", label: "Documents" },
-    { id: "tools", label: "Tools & Gear" },
-    { id: "warmth", label: "Warmth" },
-    { id: "family", label: "Kids & Pets" },
+    { id: "food", label: "Food", icon: "🥫" },
+    { id: "water", label: "Water", icon: "💧" },
+    { id: "medicine", label: "Medicine", icon: "💊" },
+    { id: "flashlight", label: "Flashlight", icon: "🔦" },
+    { id: "documents", label: "Essential Documents", icon: "📄" },
   ];
 
   const GUIDES = [
@@ -271,29 +270,32 @@
       theme: "light",
       drillAlert: false,
       profile: null,
+      checklistVersion: 2,
       checklist: [
-        { id: "wf-1", title: "Drinking water (3L per person/day)", category: "waterFood", priority: "essential", qty: "9L", note: "Rotate every 6 months", packed: true, custom: false },
-        { id: "wf-2", title: "Non-perishable ready meals", category: "waterFood", priority: "essential", qty: "3 days", note: "Canned goods & energy bars", packed: true, custom: false },
-        { id: "wf-3", title: "Manual can opener & utensils", category: "waterFood", priority: "essential", qty: "1 set", note: "", packed: true, custom: false },
-        { id: "wf-4", title: "Water purification tablets", category: "waterFood", priority: "recommended", qty: "1 pack", note: "Backup if tap fails", packed: false, custom: false },
-        { id: "fa-1", title: "First aid kit (bandages, antiseptic)", category: "firstAid", priority: "essential", qty: "1", note: "Gauze, tape, tweezers, gloves", packed: true, custom: false },
-        { id: "fa-2", title: "Prescription meds (7-day supply)", category: "firstAid", priority: "essential", qty: "7 days", note: "Keep Rx copy sealed", packed: false, custom: false },
-        { id: "fa-3", title: "ORS / electrolyte sachets", category: "firstAid", priority: "recommended", qty: "6", note: "Essential for heatwaves", packed: false, custom: false },
-        { id: "fa-4", title: "N95 / dust masks", category: "firstAid", priority: "essential", qty: "4", note: "For smoke or debris dust", packed: true, custom: false },
-        { id: "dc-1", title: "ID proofs & passport copies", category: "documents", priority: "essential", qty: "1 set", note: "Waterproof pouch + USB", packed: true, custom: false },
-        { id: "dc-2", title: "Insurance & medical card copies", category: "documents", priority: "recommended", qty: "1 set", note: "", packed: false, custom: false },
-        { id: "dc-3", title: "Emergency cash (small bills)", category: "documents", priority: "essential", qty: "Reserve", note: "Card terminals fail offline", packed: false, custom: false },
-        { id: "dc-4", title: "Printed emergency contact card", category: "documents", priority: "essential", qty: "1", note: "Backup if phone dies", packed: false, custom: false },
-        { id: "tg-1", title: "LED flashlight + spare batteries", category: "tools", priority: "essential", qty: "2 sets", note: "", packed: true, custom: false },
-        { id: "tg-2", title: "Charged power bank & cables", category: "tools", priority: "essential", qty: "20,000 mAh", note: "Top up monthly", packed: true, custom: false },
-        { id: "tg-3", title: "Emergency whistle", category: "tools", priority: "essential", qty: "1", note: "3 short blasts for help", packed: true, custom: false },
-        { id: "tg-4", title: "Hand-crank / battery radio", category: "tools", priority: "recommended", qty: "1", note: "Offline official broadcasts", packed: false, custom: false },
-        { id: "tg-5", title: "Multi-tool & duct tape", category: "tools", priority: "recommended", qty: "1", note: "", packed: false, custom: false },
-        { id: "wc-1", title: "Rain poncho / waterproof shell", category: "warmth", priority: "essential", qty: "1 each", note: "", packed: true, custom: false },
-        { id: "wc-2", title: "Thermal emergency blanket", category: "warmth", priority: "essential", qty: "2", note: "Mylar foil blanket", packed: false, custom: false },
-        { id: "wc-3", title: "Sturdy closed-toe shoes", category: "warmth", priority: "essential", qty: "1 pair", note: "Keep beside bed", packed: false, custom: false },
-        { id: "kp-1", title: "Hygiene wipes & sanitizer", category: "family", priority: "essential", qty: "1 pack", note: "", packed: true, custom: false },
-        { id: "kp-2", title: "Pet food / infant essentials", category: "family", priority: "optional", qty: "3 days", note: "Adjust for household", packed: false, custom: false },
+        // Food
+        { id: "fd-1", title: "Non-perishable ready meals (3-day supply)", category: "food", priority: "essential", qty: "9 packs", note: "Canned beans, rice pouches, ready-to-eat meals", packed: true, custom: false },
+        { id: "fd-2", title: "High-energy protein bars & dry fruit", category: "food", priority: "essential", qty: "12 bars", note: "No cooking or water needed", packed: true, custom: false },
+        { id: "fd-3", title: "Manual can opener & utensils", category: "food", priority: "essential", qty: "1 set", note: "Keep with canned food", packed: false, custom: false },
+        { id: "fd-4", title: "Infant / special diet food", category: "food", priority: "optional", qty: "3 days", note: "Adjust for household needs", packed: false, custom: false },
+        // Water
+        { id: "wt-1", title: "Sealed drinking water (3L/person/day)", category: "water", priority: "essential", qty: "9 L", note: "Rotate every 6 months", packed: true, custom: false },
+        { id: "wt-2", title: "Water purification tablets / filter straw", category: "water", priority: "essential", qty: "1 pack", note: "Backup if tap supply fails", packed: false, custom: false },
+        { id: "wt-3", title: "Collapsible water storage pouch", category: "water", priority: "recommended", qty: "2 L", note: "For refilling at relief stations", packed: false, custom: false },
+        // Medicine
+        { id: "md-1", title: "First aid kit (bandages, gauze, antiseptic)", category: "medicine", priority: "essential", qty: "1 kit", note: "Include medical tape & gloves", packed: true, custom: false },
+        { id: "md-2", title: "Prescription medications (7-day supply)", category: "medicine", priority: "essential", qty: "7 days", note: "Store in waterproof pouch with Rx", packed: false, custom: false },
+        { id: "md-3", title: "Pain relievers, ORS & fever medicine", category: "medicine", priority: "essential", qty: "1 pack", note: "Include electrolyte sachets", packed: false, custom: false },
+        { id: "md-4", title: "N95 / dust masks & hand sanitizer", category: "medicine", priority: "recommended", qty: "4 masks", note: "Protects against smoke & dust", packed: true, custom: false },
+        // Flashlight
+        { id: "fl-1", title: "Waterproof LED flashlight", category: "flashlight", priority: "essential", qty: "2", note: "Keep one beside your bed", packed: true, custom: false },
+        { id: "fl-2", title: "Spare alkaline / rechargeable batteries", category: "flashlight", priority: "essential", qty: "2 sets", note: "Check charge every 3 months", packed: false, custom: false },
+        { id: "fl-3", title: "Charged 20,000 mAh power bank & cables", category: "flashlight", priority: "essential", qty: "1", note: "Top up monthly", packed: true, custom: false },
+        { id: "fl-4", title: "Emergency whistle & glow sticks", category: "flashlight", priority: "recommended", qty: "1 set", note: "3 short blasts for help", packed: false, custom: false },
+        // Essential Documents
+        { id: "dc-1", title: "Government IDs & passport copies", category: "documents", priority: "essential", qty: "1 set", note: "Sealed waterproof zip pouch", packed: true, custom: false },
+        { id: "dc-2", title: "Medical records & insurance policies", category: "documents", priority: "essential", qty: "1 set", note: "Include blood group & allergies", packed: false, custom: false },
+        { id: "dc-3", title: "Emergency cash (small denominations)", category: "documents", priority: "essential", qty: "Reserve", note: "Card terminals fail in outages", packed: false, custom: false },
+        { id: "dc-4", title: "Printed emergency contact & map card", category: "documents", priority: "essential", qty: "1 card", note: "Backup if phone battery dies", packed: false, custom: false },
       ],
       contacts: [
         { id: "srv-112", name: "All-in-One Emergency", role: "Police / Fire / Ambulance", phone: "112", service: true, ice: false },
@@ -343,7 +345,13 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
-      return { ...createDefaultState(), ...JSON.parse(raw) };
+      const parsed = { ...createDefaultState(), ...JSON.parse(raw) };
+      if (parsed.checklistVersion !== 2) {
+        const customItems = (parsed.checklist || []).filter((i) => i.custom);
+        parsed.checklist = [...customItems, ...createDefaultState().checklist];
+        parsed.checklistVersion = 2;
+      }
+      return parsed;
     } catch {
       return createDefaultState();
     }
@@ -1156,7 +1164,22 @@
           <div class="bar-track"><div class="bar-fill ${pct >= 80 ? "ready" : ""}" style="width:${pct}%;"></div></div>
         </div>
 
-        <input id="bagSearchInput" class="field" placeholder="Search water, bandages, documents..." value="${escapeHtml(bagQuery)}" />
+        <div class="cat-summary-grid">
+          ${CATEGORIES.map((c) => {
+            const catItems = state.checklist.filter((i) => i.category === c.id);
+            const catDone = catItems.filter((i) => i.packed).length;
+            const active = bagCategory === c.id;
+            return `
+              <button class="cat-mini ${active ? "active" : ""}" data-cat="${active ? "all" : c.id}" type="button" title="${c.label}">
+                <span class="cm-ico">${c.icon}</span>
+                <span class="cm-name">${c.id === "documents" ? "Docs" : c.label}</span>
+                <span class="cm-cnt">${catDone}/${catItems.length}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <input id="bagSearchInput" class="field" placeholder="Search food, water, medicine, flashlight, docs..." value="${escapeHtml(bagQuery)}" />
 
         <div class="chip-bar">
           <button class="chip ${bagStatus === "all" ? "active" : ""}" data-status="all" type="button">All</button>
@@ -1166,7 +1189,7 @@
 
         <div class="chip-bar">
           <button class="chip ${bagCategory === "all" ? "active" : ""}" data-cat="all" type="button">All Categories</button>
-          ${CATEGORIES.map((c) => `<button class="chip ${bagCategory === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.label}</button>`).join("")}
+          ${CATEGORIES.map((c) => `<button class="chip ${bagCategory === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.icon} ${c.label}</button>`).join("")}
         </div>
 
         ${list.length === 0 ? `<p style="text-align:center;color:var(--muted);padding:26px 0;">No matching items found.</p>` :
