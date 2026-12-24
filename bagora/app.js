@@ -308,6 +308,7 @@
       meetingPrimary: "Community Park North Gate",
       meetingBackup: "District High School Courtyard",
       bestQuizScore: null,
+      showWelcome: true,
     };
   }
 
@@ -614,6 +615,46 @@
       saveState();
       closeSheet();
       toast("Meeting points updated");
+      render();
+    };
+  }
+
+  function renderWelcome() {
+    bottomNav.classList.add("hidden");
+    appView.innerHTML = `
+      <div class="welcome-screen">
+        <div class="welcome-top">
+          <div class="welcome-logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="58" height="58" fill="none">
+              <path d="M32 7L12 15.5V30c0 13.8 8.6 23.8 20 27.5C43.4 53.8 52 43.8 52 30V15.5L32 7z"
+                stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+              <rect x="28" y="21" width="8" height="22" rx="2.5" fill="#ffffff"/>
+              <rect x="21" y="28" width="22" height="8" rx="2.5" fill="#ffffff"/>
+            </svg>
+          </div>
+          <h1 class="welcome-name">Bagora</h1>
+          <p class="welcome-tag">Prepare for emergencies, understand disasters, and follow safety procedures — anytime, offline.</p>
+
+          <div class="welcome-pillars">
+            <div class="welcome-pillar"><span>🎒</span>Go-Bag</div>
+            <div class="welcome-pillar"><span>📘</span>Guides</div>
+            <div class="welcome-pillar"><span>☎</span>SOS</div>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <button id="getStartedBtn" class="btn btn-primary btn-full welcome-cta" type="button">
+            Get Started
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <div class="welcome-foot">Built for community resilience • Offline ready</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("getStartedBtn").onclick = () => {
+      state.showWelcome = false;
+      saveState();
       render();
     };
   }
@@ -949,7 +990,7 @@
           <h2 style="font-size:18px;flex:1;">${g.shortTitle}</h2>
         </div>
 
-        <div class="card" style="background:var(--primary-soft);border-color:rgba(15,107,110,0.28);">
+        <div class="card" style="background:var(--primary-soft);border-color:var(--border);">
           <div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;">${g.hint}</div>
           <div style="font-size:13px;line-height:1.45;margin-top:4px;">${g.icon} ${g.summary}</div>
         </div>
@@ -1140,7 +1181,11 @@
   function render() {
     applyTheme();
     if (!state.profile) {
-      renderLogin();
+      if (state.showWelcome !== false) {
+        renderWelcome();
+      } else {
+        renderLogin();
+      }
       return;
     }
     bottomNav.classList.remove("hidden");
